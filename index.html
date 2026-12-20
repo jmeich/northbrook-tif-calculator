@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northbrook TIF tax calculator</title>
+<meta name="claude:search" content="An interactive property tax calculator estimating how much more homeowners in Northbrook School Districts 28 and 30 would pay because of the proposed Downtown tax increment financing district. Enter a home value, pick a school district and adjust the assumptions to see the yearly and total hidden tax increase and which taxing bodies lose revenue. Stone and brick-red civic report style with a bar chart and a ruled table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#111111,#f1ede7);
+--soft:light-dark(#57524b,#b5ada3);--rule:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#ef6a4f);
+--brickbg:light-dark(#c8371e,#a62c16);--onbrick:#ffffff;--tint:light-dark(#f3d9d2,#3a221c);--base:light-dark(#8f8a82,#6f6a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--brick)}
+.kick{font-weight:500;color:var(--soft);margin-bottom:14px}
+.lede{font-size:18px;color:var(--soft);margin-top:14px}
+.dark{background:var(--brickbg);color:var(--onbrick)}
+.dark a{color:#fff}
+/* first screen */
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.5vw,32px);margin-top:28px}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:clamp(16px,2vw,26px)}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend,label.l{display:block;font-weight:700;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;text-align:center;padding:11px 8px;cursor:pointer;font-weight:700;min-height:44px}
+.seg label small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:checked+label small{color:var(--bg);opacity:.8}
+.seg input:focus-visible+label{outline:3px solid var(--brick);outline-offset:-5px}
+.money{display:flex;align-items:center;border:2px solid var(--ink);background:var(--panel)}
+.money span{padding:0 4px 0 12px;font-size:20px;font-weight:700}
+.money input{border:0;background:transparent;color:var(--ink);font-family:inherit;font-weight:700;font-size:22px;line-height:1;padding:10px 12px 10px 2px;width:100%;min-height:48px}
+.money input:focus{outline:none}.money:focus-within{outline:3px solid var(--brick);outline-offset:2px}
+.hint{font-size:14px;color:var(--soft);margin-top:6px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--brick)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.result{display:flex;flex-direction:column}
+.big{background:var(--brickbg);color:var(--onbrick);padding:clamp(16px,2vw,26px)}
+.big .num{font-size:clamp(48px,7vw,84px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.big p{margin:8px 0 0;font-size:17px;max-width:none}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-top:0;background:var(--panel)}
+.figs div{padding:12px 14px;border-left:1px solid var(--rule)}
+.figs div:first-child{border-left:0}
+.figs b{display:block;font-size:clamp(20px,2.2vw,26px);line-height:1.1}
+.figs span{font-size:13px;color:var(--soft)}
+.chart{background:var(--panel);border:1px solid var(--rule);border-top:0;padding:14px 14px 8px;flex:1}
+.chart h3{font-size:16px}
+svg{display:block;width:100%}
+svg text{font:13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--soft)}
+/* table */
+.tablegrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:middle}
+th{font-size:14px;font-weight:700;border-bottom:2px solid var(--ink);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
+td.bar{min-width:150px}
+.bw{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.bw i{display:block;height:12px;background:var(--brick)}
+.bw em{font-style:normal;min-width:4.2em}
+tr.me td{background:var(--tint)}
+.verdict{border-top:4px solid var(--brick);padding-top:12px}
+.verdict .vn{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1;color:var(--brick);margin:6px 0 8px}
+/* assumptions */
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+.ctl{background:var(--panel);border:1px solid var(--rule);padding:16px}
+.ctl .vh{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.ctl output{color:var(--brick);font-size:20px}
+.ctl p{font-size:14px;color:var(--soft);margin:6px 0 0}
+input[type=range]{width:100%;accent-color:var(--brick);min-height:36px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.presets button{font-size:14px;padding:6px 10px}
+.presets button[aria-pressed=true]{background:var(--brick);border-color:var(--brick);color:#fff}
+/* mechanism */
+.mech{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.stackbar{margin:10px 0 18px}
+.stackbar .lab{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px;margin-bottom:6px}
+.sb{display:flex;height:42px;background:transparent;border:2px solid var(--onbrick)}
+.sb i{display:block;height:100%}
+.sb .fz{background:rgba(255,255,255,.35)}.sb .inc{background:#fff}
+.sb .ap{background:rgba(255,255,255,.7)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid #fff}
+.key .k1::before{background:rgba(255,255,255,.35)}.key .k2::before{background:rgba(255,255,255,.7)}.key .k3::before{background:#fff}
+.steps p{max-width:60ch}
+.steps h3{margin-top:14px}
+.small{font-size:14px;color:var(--soft)}
+footer .small{max-width:90ch}
+ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px;max-width:80ch}
+.toast{font-size:14px;color:var(--brick);margin-left:6px}
+@media(max-width:860px){.top,.tablegrid,.mech{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--rule)}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack tfoot tr{border-top:2px solid var(--ink)}.bw{justify-content:flex-start}}
+@media(prefers-reduced-motion:no-preference){.bw i,.sb i{transition:width .25s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="kick">Proposed Northbrook Downtown TIF · independent taxpayer impact estimate, TY2026 to TY2049</div>
+  <h1 id="headline">A typical School District 28 home would pay $6,207 more over the TIF's life</h1>
+  <p class="lede" id="lede">The TIF keeps the downtown tax base frozen at 2025 values while its new value pays the TIF. Taxing bodies still collect their full levies, so tax rates rise for everyone else.</p>
+
+  <div class="top">
+   <form class="panel" id="calc" autocomplete="off">
+    <fieldset>
+     <legend>Your elementary school district</legend>
+     <div class="seg" role="radiogroup">
+      <input type="radio" name="dist" id="d28" value="d28" checked><label for="d28">District 28<small>Northbrook</small></label>
+      <input type="radio" name="dist" id="d30" value="d30"><label for="d30">District 30<small>Northbrook/Glenview</small></label>
+     </div>
+    </fieldset>
+    <label class="l" for="mv">Your home's market value</label>
+    <div class="money"><span>$</span><input id="mv" inputmode="numeric" value="686,460" aria-describedby="mvhint"></div>
+    <div class="hint" id="mvhint">Starts at the median for Northbrook homes in this district. Use the Assessor's estimated market value from your assessment notice.</div>
+    <div class="row" style="margin-top:10px"><button type="button" id="typical">Use the typical home</button></div>
+    <fieldset style="margin-top:16px">
+     <legend>Exemptions on your bill</legend>
+     <label class="chk"><input type="checkbox" id="exh" checked> Homeowner exemption ($10,000 EAV)</label>
+     <label class="chk"><input type="checkbox" id="exs"> Senior exemption ($8,000 EAV)</label>
+    </fieldset>
+    <p class="small" id="billnote" style="margin:0">Estimated TY2025 tax bill: $14,698. Taxable value: $197,997 EAV.</p>
+   </form>
+
+   <div class="result">
+    <div class="big">
+     <div>Your extra property tax because of the TIF, TY2026 to TY2049</div>
+     <div class="num" id="total">$6,207</div>
+     <p id="bigsub">Over 24 tax years, in today's dollars that is $3,241.</p>
+    </div>
+    <div class="figs">
+     <div><b id="f1">$259</b><span>average per year</span></div>
+     <div><b id="f2">$607</b><span>in TY2049 alone</span></div>
+     <div><b id="f3">1.6%</b><span>of the TY2049 bill</span></div>
+     <div><b id="f4">$99.7M</b><span>taken by the TIF in all</span></div>
+    </div>
+    <div class="chart">
+     <h3>Extra tax each year</h3>
+     <svg id="bars" height="210" role="img" aria-label="Bar chart of extra tax each year from 2026 to 2049"></svg>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" style="background:var(--panel);border-block:1px solid var(--rule)">
+ <div class="wrap tablegrid">
+  <div>
+   <h2 id="t-title">Every taxing body on your bill loses revenue to the TIF</h2>
+   <p class="small" id="t-note">TIF revenue is what the whole downtown area diverts from each body over the TIF's life. Your extra tax is what the rate increase costs your home.</p>
+   <div class="scroll">
+    <table class="stack" id="tbl">
+     <thead><tr><th>Taxing body</th><th>Tax rate today</th><th>TIF revenue taken</th><th>Your extra tax</th><th>Rate increase by 2049</th></tr></thead>
+     <tbody id="tb"></tbody>
+     <tfoot id="tf"></tfoot>
+    </table>
+   </div>
+  </div>
+  <aside class="verdict" id="verdict">
+   <div>Hardest hit</div>
+   <div class="vn" id="v1">$42.1M</div>
+   <p id="v2">Northbrook School District 28 loses the most revenue to the TIF.</p>
+   <p class="small" id="v3">District 28's other taxpayers pay $40.4M more for District 28 alone to make it up.</p>
+  </aside>
+ </div>
+</section>
+
+<section class="band" id="assumptions">
+ <div class="wrap">
+  <h2>Test the assumptions</h2>
+  <p>The biggest question is how much of the downtown's growth would happen without the TIF. The Village's consultant says almost none would. Set it yourself and watch the result change.</p>
+  <div class="agrid">
+   <div class="ctl" style="grid-column:1/-1">
+    <div class="vh"><label for="bf">Share of new downtown development that would happen anyway</label><output id="bfo">100%</output></div>
+    <input type="range" id="bf" min="0" max="100" step="5" value="100">
+    <div class="presets" id="presets">
+     <button type="button" data-v="100" aria-pressed="true">All of it (full increment)</button>
+     <button type="button" data-v="50" aria-pressed="false">Half</button>
+     <button type="button" data-v="0" aria-pressed="false">None (report's "but for" claim)</button>
+    </div>
+    <p>At 100%, every dollar of value growth in the area counts as shifted to other taxpayers. At 0%, only normal appreciation of existing buildings counts, because the report claims the new development needs the TIF.</p>
+   </div>
+   <div class="ctl">
+    <div class="vh"><label for="tg">Downtown value in TY2049</label><output id="tgo">$190M</output></div>
+    <input type="range" id="tg" min="80" max="300" step="5" value="190">
+    <p>Equalized assessed value. The designation report projects about $190 million, up from $60.1 million frozen in 2025.</p>
+   </div>
+   <div class="ctl">
+    <div class="vh"><label for="ap">Yearly appreciation of existing downtown property</label><output id="apo">2.5%</output></div>
+    <input type="range" id="ap" min="0" max="6" step="0.25" value="2.5">
+    <p>Downtown value changed -8.4%, 6.2%, 2.5%, 1.8% and 5.8% in TY2020 to TY2025 (report Table 2).</p>
+   </div>
+   <div class="ctl">
+    <div class="vh"><label for="go">Yearly growth of property values elsewhere</label><output id="goo">4.0%</output></div>
+    <input type="range" id="go" min="0" max="8" step="0.25" value="4">
+    <p>Taxable value grew about 6 to 8% a year for these bodies from TY2015 to TY2025.</p>
+   </div>
+   <div class="ctl">
+    <div class="vh"><label for="gl">Yearly growth of taxing body levies</label><output id="glo">4.0%</output></div>
+    <input type="range" id="gl" min="0" max="8" step="0.25" value="4">
+    <p>Levies grew 2.6 to 6.3% a year from TY2015 to TY2025. Levies are the same with or without the TIF.</p>
+   </div>
+  </div>
+  <div class="row" style="margin-top:16px">
+   <button type="button" id="reset">Reset all assumptions</button>
+   <button type="button" id="copy">Copy my results</button><span class="toast" id="toast" role="status"></span>
+  </div>
+ </div>
+</section>
+
+<section class="band dark">
+ <div class="wrap mech">
+  <div class="steps">
+   <h2>How a TIF raises everyone else's taxes</h2>
+   <h3>The base is frozen</h3>
+   <p>When the TIF starts, the county freezes the downtown parcels at their 2025 value. Only that frozen value counts toward the tax base of the schools, Village, park district and other bodies.</p>
+   <h3>New value pays the TIF</h3>
+   <p>Every dollar of value above the frozen amount is taxed at the full rate, but that tax goes to the TIF fund instead of the taxing bodies.</p>
+   <h3>Levies don't shrink</h3>
+   <p>Each body still sets the same levy. Spread over a smaller base, the levy needs a higher tax rate, and every home outside the TIF pays it.</p>
+  </div>
+  <div>
+   <h3 id="m-title">Downtown taxable value in TY2049</h3>
+   <div class="stackbar">
+    <div class="lab"><span>With the TIF</span><span id="m-with">$190.0M</span></div>
+    <div class="sb"><i class="fz" id="mb1"></i><i class="inc" id="mb2"></i></div>
+   </div>
+   <div class="key"><span class="k1">Frozen value, counts for taxing bodies</span><span class="k3">Increment, pays the TIF</span><span class="k2">Value that would exist anyway</span></div>
+   <div class="stackbar" style="margin-top:22px">
+    <div class="lab"><span>Without the TIF</span><span id="m-wo">$190.0M</span></div>
+    <div class="sb"><i class="fz" id="mc1"></i><i class="ap" id="mc2"></i></div>
+   </div>
+   <p id="m-text" style="margin-top:14px">In TY2049 the TIF holds back $129.9M of taxable value. Without the TIF, the assumptions here put $129.9M of it in the taxing bodies' base, which is what lowers everyone else's rate.</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <h2>Sources and limits</h2>
+  <ul>
+   <li>Parcels: the 113 PINs in Table A-2 of the Downtown Redevelopment Project Area TIF Designation Report (draft, August 11, 2026), base tax year 2025.</li>
+   <li>Tax data: <a href="https://github.com/ccao-data/ptaxsim">PTAXSIM</a>, the Cook County Assessor's tax bill database, version 2025.0.0. A recreation of its tax bill calculation matches the area's actual 2025 bills ($4,462,758) to within $0.06 per parcel, and the tax rates used match the Clerk's published rates.</li>
+   <li>Typical homes: median assessed value of Northbrook homes with a homeowner exemption, 3,529 in District 28 and 1,463 in District 30, times 10.</li>
+   <li>Method: each body's levy is held the same with and without the TIF. With the TIF, only the frozen downtown value is in its base. Growth in the downtown follows a steady path to the report's TY2049 projection, spread across the area in proportion to 2025 value.</li>
+   <li>Not modeled: tax cap (PTELL) limits on levy growth from new property, special service areas, appeals, assessment changes for individual homes, and any change in levies caused by new development. Results are estimates, not tax bills.</li>
+  </ul>
+  <p class="small">Independent analysis. Not produced by or affiliated with the Village of Northbrook or any taxing body.</p>
+ </div>
+</footer>
+
+<script>
+{
+/*MODEL*/
+const SEG=[57816012,1698001,631594]; // frozen taxable EAV by tax code 25032 (D28), 25188 (D28), 25037 (D30)
+const AG=[
+ ["Cook County",783543904.78,220125045589,[1,1,1]],
+ ["Cook County Consolidated Elections",32011471.87,111721187564,[1,1,1]],
+ ["Forest Preserve District of Cook County",147589440.57,220125045589,[1,1,1]],
+ ["Northfield Township",2780478.51,9378300419,[1,1,1]],
+ ["Northfield Township Road and Bridge",4071495.34,9378300419,[1,1,1]],
+ ["Village of Northbrook",25907341.63,3874163011,[1,1,1]],
+ ["Village of Northbrook Library Fund",10823675.37,3874163011,[1,1,1]],
+ ["Northbrook School District 28",55376682.44,1761682181,[1,1,0]],
+ ["Northbrook/Glenview School District 30",36910517.35,1314816119,[0,0,1]],
+ ["Glenbrook High School District 225",167856619.04,9009872039,[1,1,1]],
+ ["Oakton Community College District 535",74194717.58,36605924252,[1,1,1]],
+ ["Northbrook Park District",15967456.01,4013577458,[1,1,1]],
+ ["Metropolitan Water Reclamation District",727488795.04,216156834239,[1,1,1]],
+ ["North Shore Mosquito Abatement District",1883207.03,27460003411,[1,1,1]],
+ ["Union Drainage District 1",28879.76,287332113,[0,1,0]]
+].map(([name,levy,eav,m])=>({name,levy,eav,m}));
+const DIST={d28:{label:"School District 28",code:0,segs:[0,1],own:7,mv:686460},d30:{label:"School District 30",code:2,segs:[2],own:8,mv:755000}};
+const EQ=3.03,LEVEL=0.10,Y0=2025,Y1=2049;
+function model(p){
+ const F=SEG.reduce((a,b)=>a+b,0),N=Y1-Y0,g=Math.pow(p.target/F,1/N)-1,d=DIST[p.dist];
+ const share=d.segs.reduce((a,k)=>a+SEG[k],0)/F;
+ const home=Math.max(0,p.mv*LEVEL*EQ-p.exempt);
+ const ag=AG.map(a=>{const Fa=a.m.reduce((s,f,k)=>s+f*SEG[k],0);return {...a,Fa,O:a.eav-Fa,rate:a.levy/a.eav,mem:a.m[d.code]===1,tif:0,outside:0,mine:0,dTif:0,inc49:0}});
+ const years=[];let tifTotal=0;
+ for(let n=1;n<=N;n++){
+  const E=F*Math.pow(1+g,n),A=F*Math.pow(1+p.app,n),D=Math.max(0,E-A),CF=Math.min(E,A+p.butfor*D),inc=E-F;
+  const ht=home*Math.pow(1+p.gO,n);let extra=0,bill=0,dTif=0;
+  for(const a of ag){
+   const L=a.levy*Math.pow(1+p.gL,n),Ot=a.O*Math.pow(1+p.gO,n);
+   const rT=L/(Ot+a.Fa),rC=L/(Ot+a.Fa/F*CF);
+   const t=rT*inc*a.Fa/F;a.tif+=t;tifTotal+=t;a.outside+=(rT-rC)*Ot;
+   if(n===N)a.inc49=rT-rC;
+   if(a.mem){const x=ht*(rT-rC);a.mine+=x;extra+=x;bill+=ht*rT;const dt=rT*inc*share;a.dTif+=dt;dTif+=dt}
+  }
+  years.push({year:Y0+n,extra,bill,E,CF,inc,dTif});
+ }
+ const total=years.reduce((s,y)=>s+y.extra,0);
+ const pv=years.reduce((s,y,i)=>s+y.extra/Math.pow(1+p.dr,i+1),0);
+ const bill25=home*ag.filter(a=>a.mem).reduce((s,a)=>s+a.rate,0);
+ const last=years[years.length-1];
+ return {F,g,home,bill25,years,total,pv,avg:total/N,last,pct:last.extra/last.bill,tifTotal,ag,own:ag[d.own],dTif:years.reduce((s,y)=>s+y.dTif,0)};
+}
+/*END*/
+const $=id=>document.getElementById(id);
+const usd=x=>"$"+Math.round(x).toLocaleString("en-US");
+const mil=x=>"$"+(x/1e6).toFixed(1)+"M";
+const pct=(x,d=1)=>(x*100).toFixed(d)+"%";
+const up=x=>x<0.000005?"under 0.001%":"+"+pct(x,3);
+const DEF={bf:100,tg:190,ap:2.5,go:4,gl:4};
+let last=null;
+function params(){
+ const dist=$("d30").checked?"d30":"d28";
+ const mv=Number(String($("mv").value).replace(/[^0-9.]/g,""))||0;
+ const exempt=($("exh").checked?10000:0)+($("exs").checked?8000:0);
+ return {dist,mv,exempt,butfor:$("bf").value/100,target:$("tg").value*1e6,app:$("ap").value/100,gO:$("go").value/100,gL:$("gl").value/100,dr:0.04};
+}
+function render(){
+ const p=params(),r=model(p),d=DIST[p.dist];last={p,r};
+ const typical=Math.abs(p.mv-d.mv)<1&&p.exempt===10000;
+ $("headline").textContent=(typical?`A typical ${d.label} home`:`A ${usd(p.mv)} home in ${d.label}`)+` would pay ${usd(r.total)} more over the TIF's life`;
+ $("billnote").textContent=`Estimated TY2025 tax bill: ${usd(r.bill25)}. Taxable value: ${Math.round(r.home).toLocaleString("en-US")} EAV.`;
+ $("total").textContent=usd(r.total);
+ $("bigsub").textContent=`Over ${r.years.length} tax years. In today's dollars that is ${usd(r.pv)}.`;
+ $("f1").textContent=usd(r.avg);$("f2").textContent=usd(r.last.extra);$("f3").textContent=pct(r.pct);$("f4").textContent=mil(r.tifTotal);
+ // table
+ const rows=r.ag.filter(a=>a.mem).sort((a,b)=>b.tif-a.tif);
+ const mx=Math.max(...rows.map(a=>a.tif));
+ $("tb").innerHTML=rows.map(a=>`<tr${a===r.own?' class="me"':''}><td>${a.name}</td><td>${pct(a.rate,3)}</td><td class="bar"><div class="bw"><i style="width:${(a.tif/mx*90).toFixed(1)}px"></i><em>${mil(a.tif)}</em></div></td><td>${usd(a.mine)}</td><td>${up(a.inc49)}</td></tr>`).join("");
+ const sum=k=>rows.reduce((s,a)=>s+a[k],0);
+ $("tf").innerHTML=`<tr><td>Total</td><td>${pct(sum("rate"),3)}</td><td>${mil(sum("tif"))}</td><td>${usd(sum("mine"))}</td><td>${up(sum("inc49"))}</td></tr>`;
+ const top=rows[0];
+ $("v1").textContent=mil(top.tif);
+ $("v2").textContent=`${top.name} loses the most revenue to the TIF, ${pct(top.tif/r.tifTotal,0)} of everything it collects.`;
+ $("v3").textContent=`${d.label}'s other taxpayers pay ${mil(r.own.outside)} more toward ${d.label}'s levy alone to make up what the TIF takes from its ${p.dist==="d28"?"107":"5"} downtown parcels (${mil(r.dTif)} across all bodies on their bills).`;
+ // mechanism
+ const L=r.last,scale=Math.max(L.E,L.CF);
+ $("m-with").textContent=mil(L.E);$("m-wo").textContent=mil(L.CF);
+ $("mb1").style.width=(r.F/scale*100)+"%";$("mb2").style.width=(L.inc/scale*100)+"%";
+ $("mc1").style.width=(Math.min(r.F,L.CF)/scale*100)+"%";$("mc2").style.width=(Math.max(0,L.CF-r.F)/scale*100)+"%";
+ $("m-text").textContent=`In TY2049 the TIF holds back ${mil(L.inc)} of taxable value from the taxing bodies. Under the assumptions set above, ${mil(Math.max(0,L.CF-r.F))} of it would be in their base without the TIF, and that is what keeps everyone else's rate lower.`;
+ // outputs and presets
+ $("bfo").textContent=$("bf").value+"%";$("tgo").textContent="$"+$("tg").value+"M";
+ $("apo").textContent=Number($("ap").value).toFixed(2).replace(/0$/,"")+"%";
+ $("goo").textContent=Number($("go").value).toFixed(2).replace(/0$/,"")+"%";
+ $("glo").textContent=Number($("gl").value).toFixed(2).replace(/0$/,"")+"%";
+ for(const b of $("presets").children)b.setAttribute("aria-pressed",String(b.dataset.v===$("bf").value));
+ draw();
+}
+const svg=$("bars");
+function draw(){
+ if(!last)return;
+ const W=svg.clientWidth||600,H=210,pl=46,pb=24,pt=8,ys=last.r.years,mx=Math.max(1,...ys.map(y=>y.extra));
+ const step=mx>800?200:mx>400?100:mx>200?50:mx>80?20:10,top=Math.ceil(mx/step)*step;
+ const bw=(W-pl)/ys.length,h=v=>(H-pb-pt)*v/top;
+ let s="";
+ for(let v=0;v<=top;v+=step*Math.max(1,Math.round(top/step/4))){const y=H-pb-h(v);s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${pl-6}" y="${y+4}" text-anchor="end">$${v}</text>`}
+ ys.forEach((y,i)=>{const x=pl+i*bw+bw*0.15,hh=h(y.extra);s+=`<rect x="${x.toFixed(1)}" y="${(H-pb-hh).toFixed(1)}" width="${(bw*0.7).toFixed(1)}" height="${hh.toFixed(1)}" fill="var(--brick)"><title>${y.year}: ${usd(y.extra)}</title></rect>`;
+  if(i%(W<480?6:4)===0||i===ys.length-1)s+=`<text x="${(pl+i*bw+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle">${y.year}</text>`});
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+function setDist(id,fromHash){
+ $(id).checked=true;$("mv").value=DIST[id].mv.toLocaleString("en-US");$("exh").checked=true;$("exs").checked=false;
+ if(!fromHash&&location.hash!=="#"+id)location.hash=id;render();
+}
+for(const id of ["d28","d30"])$(id).addEventListener("change",e=>e.isTrusted?setDist(id):render());
+$("typical").addEventListener("click",()=>setDist(params().dist));
+$("calc").addEventListener("submit",e=>e.preventDefault());
+$("mv").addEventListener("input",render);
+$("mv").addEventListener("blur",()=>{const v=Number(String($("mv").value).replace(/[^0-9.]/g,""));if(v)$("mv").value=Math.round(v).toLocaleString("en-US")});
+for(const id of ["exh","exs","bf","tg","ap","go","gl"])$(id).addEventListener("input",render);
+for(const b of $("presets").children)b.addEventListener("click",()=>{$("bf").value=b.dataset.v;render()});
+$("reset").addEventListener("click",()=>{for(const k in DEF)$(k).value=DEF[k];render()});
+$("copy").addEventListener("click",async()=>{
+ const {p,r}=last,d=DIST[p.dist];
+ const txt=`Proposed Northbrook Downtown TIF: a ${usd(p.mv)} home in ${d.label} would pay about ${usd(r.total)} more in property taxes over TY2026-TY2049 (${usd(r.last.extra)} in TY2049 alone). The TIF would divert ${mil(r.tifTotal)} from local taxing bodies. Assumes ${Math.round(p.butfor*100)}% of downtown growth would happen without the TIF.`;
+ try{await navigator.clipboard.writeText(txt);$("toast").textContent="Copied."}catch(e){$("toast").textContent="Copy was blocked. Select the headline and copy it instead."}
+ setTimeout(()=>$("toast").textContent="",3000);
+});
+function fromHash(){const h=location.hash.slice(1);if(h==="d28"||h==="d30")setDist(h,true);else render()}
+addEventListener("hashchange",fromHash);
+fromHash();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
