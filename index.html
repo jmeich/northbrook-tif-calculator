@@ -148,7 +148,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="big">
      <div id="bighead">Estimated property tax shift for your home, TY2027 to TY2050</div>
      <div class="num" id="total">$2,242</div>
-     <p id="bigsub">Over 24 tax years. Discounted to today at 4% a year, that is $1,218.</p>
+     <p id="bigsub">Over 24 tax years.</p>
     </div>
     <div class="figs">
      <div><b id="f1">$93</b><span>average per year</span></div>
@@ -258,7 +258,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <p class="small">Each row uses the PTELL tax cap with the inflation rate shown. Other assumptions as set above.</p>
   <div class="scroll">
    <table id="sens">
-    <thead><tr><th>Inflation in the cap</th><th>Development without the TIF</th><th>Your total shift</th><th>Per year</th><th>Discounted to today</th><th id="sens-fg">Levy growth District 28 forgoes</th></tr></thead>
+    <thead><tr><th>Inflation in the cap</th><th>Development without the TIF</th><th>Your total shift</th><th>Per year</th><th id="sens-fg">Levy growth District 28 forgoes</th></tr></thead>
     <tbody id="sb"></tbody>
    </table>
   </div>
@@ -357,10 +357,9 @@ function model(p){
   if(G)years.push({year:y,extra,bill,E:H,CF:K,inc:M,dTif});
  }
  const total=years.reduce((s,y)=>s+y.extra,0);
- const pv=years.reduce((s,y)=>s+y.extra/Math.pow(1+p.dr,y.year-Y0),0);
  const bill25=home*ag.filter(a=>a.mem).reduce((s,a)=>s+a.rate,0);
  const last=years[years.length-1];
- return {F,g,home,bill25,years,total,pv,avg:total/years.length,last,pct:last.extra/last.bill,tifTotal,outT,rpaT,indT,fgT,payT,ag,own:ag[d.own],first,lastY,dTif:years.reduce((s,y)=>s+y.dTif,0)};
+ return {F,g,home,bill25,years,total,avg:total/years.length,last,pct:last.extra/last.bill,tifTotal,outT,rpaT,indT,fgT,payT,ag,own:ag[d.own],first,lastY,dTif:years.reduce((s,y)=>s+y.dTif,0)};
 }
 /*END*/
 const $=id=>document.getElementById(id);
@@ -376,7 +375,7 @@ function params(){
  const mv=Number(String($("mv").value).replace(/[^0-9.]/g,""))||0;
  const exempt=($("exh").checked?10000:0)+($("exs").checked?8000:0);
  return {dist,mv,exempt,butfor:$("bf").value/100,target:$("tg").value*1e6,app:$("ap").value/100,gO:$("go").value/100,gL:$("gl").value/100,cpi:$("cpi").value/100,
-  surplus:$("sp").value/100,abate:$("ab").checked,mode:st.mode,adopt:st.adopt,dr:0.04};
+  surplus:$("sp").value/100,abate:$("ab").checked,mode:st.mode,adopt:st.adopt};
 }
 const pctOut=id=>Number($(id).value).toFixed(2).replace(/0$/,"")+"%";
 function render(){
@@ -388,7 +387,7 @@ function render(){
  $("d30note").hidden=p.dist!=="d30";
  $("bighead").textContent=`Estimated property tax shift for your home, ${span}`;
  $("total").textContent=usd(r.total);
- $("bigsub").textContent=`Over ${r.years.length} tax years. Discounted to today at 4% a year, that is ${usd(r.pv)}.`;
+ $("bigsub").textContent=`Over ${r.years.length} tax years.`;
  $("f1").textContent=usd(r.avg);$("f2").textContent=usd(r.last.extra);$("f2l").textContent=`in TY${r.lastY}`;
  $("f3").textContent=pct(r.pct);$("f3l").textContent=`of the TY${r.lastY} bill`;
  $("f4").textContent=mil(r.own.fg);$("f4l").textContent=`levy growth ${d.short} forgoes`;
@@ -423,7 +422,7 @@ function render(){
  let s="";
  for(const c of [0.025,0.04])for(const bf of [0,.5,1]){
   const q=model({...p,mode:"ptell",cpi:c,butfor:bf}),cur=p.mode==="ptell"&&Math.abs(c-p.cpi)<1e-9&&Math.abs(bf-p.butfor)<1e-9;
-  s+=`<tr${cur?' class="me"':''}><td>${pct(c)}</td><td>${bf*100}%</td><td>${usd(q.total)}</td><td>${usd(q.avg)}</td><td>${usd(q.pv)}</td><td>${Math.abs(q.own.fg)<5e4?"none":mil(q.own.fg)}</td></tr>`;
+  s+=`<tr${cur?' class="me"':''}><td>${pct(c)}</td><td>${bf*100}%</td><td>${usd(q.total)}</td><td>${usd(q.avg)}</td><td>${Math.abs(q.own.fg)<5e4?"none":mil(q.own.fg)}</td></tr>`;
  }
  $("sb").innerHTML=s;
  draw();
