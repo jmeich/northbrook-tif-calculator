@@ -234,12 +234,6 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <input type="range" id="cpi" min="0" max="5" step="0.25" value="2.5">
     <p>Capped at 5%. Recent years: 5.0, 5.0, 3.4 and 2.9%.</p>
    </div>
-   <div class="ctl">
-    <div class="vh"><label for="sp">TIF revenue declared surplus each year</label><output id="spo">0%</output></div>
-    <input type="range" id="sp" min="0" max="50" step="5" value="0">
-    <label class="chk"><input type="checkbox" id="ab"> Taxing bodies lower their levies by what they receive</label>
-    <p>Unless they lower their levies, it's revenue for them and bills don't change.</p>
-   </div>
   </div>
   <div class="row" style="margin-top:16px">
    <button type="button" id="reset">Reset all assumptions</button>
@@ -320,7 +314,7 @@ const DIST={d28:{label:"School District 28",short:"District 28",code:0,segs:[0,1
 const EQ=3.03,LEVEL=0.10,Y0=2025,TY=2049,NP=0.008;
 function model(p){
  const F=SEG.reduce((a,b)=>a+b,0),g=Math.pow(p.target/F,1/(TY-Y0))-1,d=DIST[p.dist];
- const first=p.adopt,lastY=p.adopt+23,ab=p.abate?1:0,hg=p.gO-NP;
+ const first=p.adopt,lastY=p.adopt+23,hg=p.gO-NP;
  const share=d.segs.reduce((a,k)=>a+SEG[k],0)/F;
  const home=Math.max(0,p.mv*LEVEL*EQ-p.exempt);
  const ag=AG.map(a=>{const Fa=a.m.reduce((s,f,k)=>s+f*SEG[k],0);return {...a,Fa,sh:Fa/F,O:a.eav-Fa,rate:a.levy/a.eav,mem:a.m[d.code]===1,LT:a.levy,LC:a.levy,tif:0,outside:0,mine:0,fg:0,pay:0,incLast:0}});
@@ -336,9 +330,9 @@ function model(p){
    let LT=fixed,LC=fixed;
    if(a.cap){LT=a.LT*(1+p.cpi)*BT/(BT-NP*Ot-a.sh*(1-G)*Lnew);LC=a.LC*(1+p.cpi)*BC/(BC-NP*Ot-a.sh*Lnew)}
    a.LT=LT;a.LC=LC;
-   const rT=LT/(BT+ab*p.surplus*a.sh*M),rC=LC/BC,dr=G*(rT-rC);
-   const tif=rT*a.sh*M,pay=p.surplus*tif,fg=G*(LC-LT+ab*pay);
-   a.tif+=tif;a.pay+=pay;a.fg+=fg;a.outside+=dr*Ot;tifTotal+=tif;payT+=pay;fgT+=fg;outT+=dr*Ot;
+   const rT=LT/BT,rC=LC/BC,dr=G*(rT-rC);
+   const tif=rT*a.sh*M,fg=G*(LC-LT);
+   a.tif+=tif;a.fg+=fg;a.outside+=dr*Ot;tifTotal+=tif;fgT+=fg;outT+=dr*Ot;
    rpaT+=dr*a.sh*K;indT+=G*rT*a.sh*(H-K);
    if(y===lastY)a.incLast=dr;
    if(a.mem){const x=ht*dr;a.mine+=x;extra+=x;bill+=ht*rT;dTif+=rT*M*share;rec+=ht*fg/BT}
@@ -356,15 +350,14 @@ const usd=x=>(x<0?"-":"")+"$"+Math.abs(Math.round(x)).toLocaleString("en-US");
 const mil=x=>(x<0?"-":"")+"$"+(Math.abs(x)/1e6).toFixed(1)+"M";
 const pct=(x,d=1)=>(x*100).toFixed(d)+"%";
 const up=x=>x<0.000005?"under 0.001%":"+"+pct(x,3);
-const DEF={bf:100,tg:190,ap:2.5,go:4,gl:4,cpi:2.5,sp:0};
+const DEF={bf:100,tg:190,ap:2.5,go:4,gl:4,cpi:2.5};
 const st={adopt:2027};
 let last=null;
 function params(){
  const dist=$("d30").checked?"d30":"d28";
  const mv=Number(String($("mv").value).replace(/[^0-9.]/g,""))||0;
  const exempt=($("exh").checked?10000:0)+($("exs").checked?8000:0);
- return {dist,mv,exempt,butfor:$("bf").value/100,target:$("tg").value*1e6,app:$("ap").value/100,gO:$("go").value/100,gL:$("gl").value/100,cpi:$("cpi").value/100,
-  surplus:$("sp").value/100,abate:$("ab").checked,adopt:st.adopt};
+ return {dist,mv,exempt,butfor:$("bf").value/100,target:$("tg").value*1e6,app:$("ap").value/100,gO:$("go").value/100,gL:$("gl").value/100,cpi:$("cpi").value/100,adopt:st.adopt};
 }
 const pctOut=id=>Number($(id).value).toFixed(2).replace(/0$/,"")+"%";
 function render(){
@@ -388,8 +381,8 @@ function render(){
  $("tf").innerHTML=`<tr><td>Total</td><td>${pct(sum("rate"),3)}</td><td>${mil(sum("tif"))}</td><td>${usd(sum("mine"))}</td><td>${mil(sum("fg"))}</td><td>${up(sum("incLast"))}</td></tr>`;
  // verdict: the two ledgers
  $("v1").textContent=mil(r.tifTotal);
- $("v2").textContent=`Higher tax rates for property owners: ${mil(r.outT+r.rpaT)}.`+` Revenue the schools and other capped bodies lose${p.abate?" or abate":""}: ${mil(r.fgT)}.`+(r.indT>5e4?` Taxes on new buildings the TIF made possible: ${mil(r.indT)}.`:"");
- $("v3").textContent=(r.own.fg>5e4?`${d.label} forgoes ${mil(r.own.fg)} of levy growth. `:"")+`Its taxpayers outside the downtown pay ${mil(r.own.outside)} more on its rate.`+(r.payT>0?` Surplus payments to all bodies: ${mil(r.payT)}.`:"");
+ $("v2").textContent=`Higher tax rates for property owners: ${mil(r.outT+r.rpaT)}.`+` Revenue the schools and other capped bodies lose: ${mil(r.fgT)}.`+(r.indT>5e4?` Taxes on new buildings the TIF made possible: ${mil(r.indT)}.`:"");
+ $("v3").textContent=(r.own.fg>5e4?`${d.label} forgoes ${mil(r.own.fg)} of levy growth. `:"")+`Its taxpayers outside the downtown pay ${mil(r.own.outside)} more on its rate.`;
  // mechanism
  const L=r.last,scale=Math.max(L.E,L.CF);
  $("m-title").textContent=`Downtown taxable value in TY${r.lastY}`;
@@ -400,7 +393,6 @@ function render(){
  // controls
  $("bfo").textContent=$("bf").value+"%";$("tgo").textContent="$"+$("tg").value+"M";
  for(const id of ["ap","go","gl","cpi"])$(id+"o").textContent=pctOut(id);
- $("spo").textContent=$("sp").value+"%";
  $("ado").textContent=st.adopt;
  for(const b of $("presets").children)b.setAttribute("aria-pressed",String(b.dataset.v===$("bf").value));
  for(const b of $("adopt").children)b.setAttribute("aria-pressed",String(Number(b.dataset.v)===st.adopt));
@@ -436,10 +428,10 @@ $("typical").addEventListener("click",()=>setDist(params().dist));
 $("calc").addEventListener("submit",e=>e.preventDefault());
 $("mv").addEventListener("input",render);
 $("mv").addEventListener("blur",()=>{const v=Number(String($("mv").value).replace(/[^0-9.]/g,""));if(v)$("mv").value=Math.round(v).toLocaleString("en-US")});
-for(const id of ["exh","exs","bf","tg","ap","go","gl","cpi","sp","ab"])$(id).addEventListener("input",render);
+for(const id of ["exh","exs","bf","tg","ap","go","gl","cpi"])$(id).addEventListener("input",render);
 for(const b of $("presets").children)b.addEventListener("click",()=>{$("bf").value=b.dataset.v;render()});
 for(const b of $("adopt").children)b.addEventListener("click",()=>{st.adopt=Number(b.dataset.v);render()});
-$("reset").addEventListener("click",()=>{for(const k in DEF)$(k).value=DEF[k];$("ab").checked=false;st.adopt=2027;render()});
+$("reset").addEventListener("click",()=>{for(const k in DEF)$(k).value=DEF[k];st.adopt=2027;render()});
 $("copy").addEventListener("click",async()=>{
  const {p,r}=last,d=DIST[p.dist];
  const txt=`Proposed Northbrook Downtown TIF (draft): a ${usd(p.mv)} home in ${d.label} would pay about ${usd(r.both)} more in property taxes over TY${r.first}-TY${r.lastY}: ${usd(r.total)} in higher rates under current law, plus ${usd(r.rec)} when the schools and other capped bodies make up the ${mil(r.fgT)} the TIF keeps from them. Assumes that ${Math.round(p.butfor*100)}% of downtown development would happen without the TIF.`;
