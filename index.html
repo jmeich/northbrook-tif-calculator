@@ -219,9 +219,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <p>At 100%, all value growth would have happened anyway, so all of it counts. At 0%, the new development exists only because of the TIF, so only appreciation of existing buildings counts.</p>
    </div>
    <div class="ctl">
-    <div class="vh"><label for="tg">Downtown taxable value in TY2049</label><output id="tgo">$190M</output></div>
+    <div class="vh"><label for="tg">Report's projected downtown value, TY2049</label><output id="tgo">$190M</output></div>
     <input type="range" id="tg" min="80" max="300" step="5" value="190">
-    <p>The designation report projects about $190 million, up from $60.1 million frozen in 2025.</p>
+    <p>The designation report projects about $190 million of taxable value by TY2049, up from $60.1 million frozen in 2025. Growth continues at the same rate through the TIF's last year.</p>
    </div>
    <div class="ctl">
     <div class="vh"><label for="ap">Yearly appreciation of existing downtown property</label><output id="apo">2.5%</output></div>
@@ -255,7 +255,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <button type="button" id="copy">Copy my results</button><span class="toast" id="toast" role="status"></span>
   </div>
   <h3 style="margin-top:28px">Comparison: your home under the tax cap, at two inflation rates</h3>
-  <p class="small">Each row uses the PTELL tax cap with the inflation rate shown, so part of the TIF's revenue becomes levy growth the capped bodies forgo instead of higher bills. Other assumptions as set above.</p>
+  <p class="small">Each row uses the PTELL tax cap with the inflation rate shown, so part of the TIF's revenue becomes levy growth the capped bodies forgo instead of higher bills. Other assumptions as set above. A negative figure in a 0% row means the capped body collects slightly more with the TIF: the cap formula spreads new construction elsewhere over a smaller base.</p>
   <div class="scroll">
    <table id="sens">
     <thead><tr><th>Inflation in the cap</th><th>Development without the TIF</th><th>Your total shift</th><th>Per year</th><th id="sens-fg">Levy growth District 28 forgoes</th></tr></thead>
