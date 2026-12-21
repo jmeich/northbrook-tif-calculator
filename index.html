@@ -78,6 +78,7 @@ td.bar{min-width:150px}
 .bw i{display:block;height:12px;background:var(--brick)}
 .bw em{font-style:normal;min-width:4.2em}
 tr.me td{background:var(--tint)}
+.nofg th:nth-child(5),.nofg td:nth-child(5){display:none}
 .verdict{border-top:4px solid var(--brick);padding-top:12px}
 .verdict .vn{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1;color:var(--brick);margin:6px 0 8px}
 /* assumptions */
@@ -118,9 +119,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <header class="band">
  <div class="wrap">
-  <div class="kick" id="kick">Proposed Northbrook Downtown TIF · independent estimate of property tax effects, TY2027 to TY2050 · draft report, public hearing Jan 26, 2027</div>
-  <h1 id="headline">A typical School District 28 home: an estimated $5,963 property tax shift over the TIF's life</h1>
-  <p class="lede" id="lede">The TIF freezes the downtown's taxable value at its 2025 level for the schools, Village and other taxing bodies, and sends the tax on growth above it to the TIF fund. The taxing bodies' levies don't shrink, so every property owner, inside and outside the TIF, pays a higher rate to raise the same levy from a smaller base.</p>
+  <div class="kick" id="kick">Proposed Northbrook Downtown TIF · draft plan · public hearing January 26, 2027</div>
+  <h1 id="headline">The TIF would cost a typical District 28 home about $5,963 through 2050</h1>
+  <p class="lede" id="lede">The TIF freezes downtown's taxable value at its 2025 level. Tax on anything above that goes to the TIF fund instead of the schools, the Village and the other taxing bodies. Their levies don't shrink, so everyone's rate, inside the TIF and out, goes up to cover the gap.</p>
 
   <div class="top">
    <form class="panel" id="calc" autocomplete="off">
@@ -133,7 +134,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     </fieldset>
     <label class="l" for="mv">Your home's market value</label>
     <div class="money"><span>$</span><input id="mv" inputmode="numeric" value="686,460" aria-describedby="mvhint"></div>
-    <div class="hint" id="mvhint">Starts at the median for Village of Northbrook homes in this district. Use the Assessor's estimated market value from your assessment notice.</div>
+    <div class="hint" id="mvhint">Starts at the median Village home in this district. Your assessment notice shows the Assessor's estimate, which can be well off what your home would actually sell for.</div>
     <div class="row" style="margin-top:10px"><button type="button" id="typical">Use the typical home</button></div>
     <fieldset style="margin-top:16px">
      <legend>Exemptions on your bill</legend>
@@ -146,7 +147,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
    <div class="result">
     <div class="big">
-     <div id="bighead">Estimated property tax shift for your home, TY2027 to TY2050</div>
+     <div id="bighead">Your extra property tax, TY2027 to TY2050</div>
      <div class="num" id="total">$5,963</div>
      <p id="bigsub">Over 24 tax years.</p>
     </div>
@@ -157,8 +158,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
      <div><b id="f4">$109.9M</b><span id="f4l">TIF revenue, all taxing bodies</span></div>
     </div>
     <div class="chart">
-     <h3>Estimated shift each year</h3>
-     <svg id="bars" height="210" role="img" aria-label="Bar chart of the estimated property tax shift each year"></svg>
+     <h3>Extra tax each year</h3>
+     <svg id="bars" height="210" role="img" aria-label="Bar chart of the extra property tax each year"></svg>
     </div>
    </div>
   </div>
@@ -168,18 +169,18 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="band" style="background:var(--panel);border-block:1px solid var(--rule)">
  <div class="wrap tablegrid">
   <div>
-   <h2 id="t-title">Where the TIF's revenue comes from, by taxing body</h2>
-   <p class="small" id="t-note">TIF revenue is the tax on downtown growth that goes to the TIF fund instead of each body. Your shift is what that body's higher rate costs your home. Levy growth forgone is revenue a tax-capped body could have added from new downtown property without the TIF.</p>
+   <h2 id="t-title">The TIF's revenue, body by body</h2>
+   <p class="small" id="t-note">TIF revenue is the tax on downtown growth that goes to the TIF instead of each body. Your extra tax is what that body's higher rate costs you.</p>
    <div class="scroll">
     <table class="stack" id="tbl">
-     <thead><tr><th>Taxing body</th><th>Tax rate today</th><th>TIF revenue from its rate</th><th>Your estimated shift</th><th>Levy growth forgone</th><th id="th-rate">Rate increase, TY2050</th></tr></thead>
+     <thead><tr><th>Taxing body</th><th>Tax rate today</th><th>TIF revenue from its rate</th><th>Your extra tax</th><th>Levy growth forgone</th><th id="th-rate">Rate increase, TY2050</th></tr></thead>
      <tbody id="tb"></tbody>
      <tfoot id="tf"></tfoot>
     </table>
    </div>
   </div>
   <aside class="verdict" id="verdict">
-   <div>Where all of the TIF's revenue comes from</div>
+   <div>Total TIF revenue</div>
    <div class="vn" id="v1">$109.9M</div>
    <p id="v2">Higher tax rates for property owners: $109.9M.</p>
    <p class="small" id="v3">Its taxpayers outside the downtown pay $44.6M more on its rate.</p>
@@ -189,8 +190,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="band" id="assumptions">
  <div class="wrap">
-  <h2>Test the assumptions</h2>
-  <p>Two questions drive the answer: how taxing bodies set their levies, and how much of the downtown's growth would happen without the TIF. The Village's consultant says almost none would. Set both and watch the result change.</p>
+  <h2>Change the assumptions</h2>
+  <p>Two things matter most: how the taxing bodies set their levies, and how much downtown growth would happen without the TIF. The Village's consultant says almost none would.</p>
   <div class="agrid">
    <div class="ctl">
     <div class="vh"><span>How levies are set</span><output id="lmo">Fixed levy</output></div>
@@ -198,7 +199,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
      <button type="button" data-v="fixed" aria-pressed="true">Fixed levy</button>
      <button type="button" data-v="ptell" aria-pressed="false">Tax cap (PTELL)</button>
     </div>
-    <p>Fixed levy: every levy is the same with or without the TIF, so other taxpayers make up the TIF's revenue through higher rates. Tax cap: 11 of the 15 bodies, including Districts 28 and 30, High School District 225 and the Park District, are capped and levied at the cap in TY2025. They cannot raise their levies to recover what the TIF takes, so part of the cost becomes levy growth they never receive instead of higher bills.</p>
+    <p>Fixed levy: levies are the same with or without the TIF, so everyone else's rate covers the TIF's revenue. Tax cap: Districts 28 and 30, High School District 225, the Park District and seven others are capped by state law and can't raise their levies to make it up, so part of the cost becomes school and park revenue they never get.</p>
    </div>
    <div class="ctl">
     <div class="vh"><span>Year the TIF is adopted</span><output id="ado">2027</output></div>
@@ -216,49 +217,48 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
      <button type="button" data-v="50" aria-pressed="false">Half</button>
      <button type="button" data-v="0" aria-pressed="false">None (the report's "but for" finding)</button>
     </div>
-    <p>At 100%, all value growth would have happened anyway, so all of it counts. At 0%, the new development exists only because of the TIF, so only appreciation of existing buildings counts.</p>
+    <p>At 100% the growth would have happened anyway, so all of it counts. At 0% it happens only because of the TIF, so only existing buildings' appreciation counts.</p>
    </div>
    <div class="ctl">
     <div class="vh"><label for="tg">Report's projected downtown value, TY2049</label><output id="tgo">$190M</output></div>
     <input type="range" id="tg" min="80" max="300" step="5" value="190">
-    <p>The designation report projects about $190 million of taxable value by TY2049, up from $60.1 million frozen in 2025. Growth continues at the same rate through the TIF's last year.</p>
+    <p>From the designation report, up from $60.1 million frozen in 2025. The same growth rate continues to the TIF's last year.</p>
    </div>
    <div class="ctl">
     <div class="vh"><label for="ap">Yearly appreciation of existing downtown property</label><output id="apo">2.5%</output></div>
     <input type="range" id="ap" min="0" max="6" step="0.25" value="2.5">
-    <p>Downtown value changed -8.4%, 6.2%, 2.5%, 1.8% and 5.8% in TY2020 to TY2025 (report Table 2).</p>
+    <p>Downtown ran from -8.4% to +6.2% a year over TY2020 to TY2025.</p>
    </div>
    <div class="ctl">
     <div class="vh"><label for="go">Yearly growth of taxable value elsewhere</label><output id="goo">4.0%</output></div>
     <input type="range" id="go" min="0" max="8" step="0.25" value="4">
-    <p>About 0.8 points of it is new construction. Homes grow at the rest. TY2015 to TY2025 growth was about 6 to 8% a year; TY2006 to TY2025, about 2% for District 28.</p>
+    <p>About 0.8 points of this is new construction; homes grow at the rest.</p>
    </div>
    <div class="ctl">
     <div class="vh"><label for="gl">Yearly levy growth (fixed levy and home-rule bodies)</label><output id="glo">4.0%</output></div>
     <input type="range" id="gl" min="0" max="8" step="0.25" value="4">
-    <p>Levies grew 2.6 to 6.3% a year from TY2015 to TY2025. Under the tax cap, capped bodies grow by inflation plus new property instead.</p>
-   </div>
+       </div>
    <div class="ctl">
     <div class="vh"><label for="cpi">Inflation used in the tax cap</label><output id="cpio">2.5%</output></div>
     <input type="range" id="cpi" min="0" max="5" step="0.25" value="2.5">
-    <p>The cap uses CPI, up to 5%. It was 5.0%, 5.0%, 3.4% and 2.9% for levy years 2022 to 2025.</p>
+    <p>Capped at 5%. Recent years: 5.0, 5.0, 3.4 and 2.9%.</p>
    </div>
    <div class="ctl">
     <div class="vh"><label for="sp">TIF revenue declared surplus each year</label><output id="spo">0%</output></div>
     <input type="range" id="sp" min="0" max="50" step="5" value="0">
     <label class="chk"><input type="checkbox" id="ab"> Taxing bodies lower their levies by what they receive</label>
-    <p>Surplus is returned to the taxing bodies in proportion to their rates. Unless they lower their levies, it is revenue for them and bills do not change.</p>
+    <p>Unless they lower their levies, it's revenue for them and bills don't change.</p>
    </div>
   </div>
   <div class="row" style="margin-top:16px">
    <button type="button" id="reset">Reset all assumptions</button>
    <button type="button" id="copy">Copy my results</button><span class="toast" id="toast" role="status"></span>
   </div>
-  <h3 style="margin-top:28px">Comparison: your home under the tax cap, at two inflation rates</h3>
-  <p class="small">Each row uses the PTELL tax cap with the inflation rate shown, so part of the TIF's revenue becomes levy growth the capped bodies forgo instead of higher bills. Other assumptions as set above. A negative figure in a 0% row means the capped body collects slightly more with the TIF: the cap formula spreads new construction elsewhere over a smaller base.</p>
+  <h3 style="margin-top:28px">The same home under the state tax cap</h3>
+  <p class="small">Under the cap, part of the TIF's revenue becomes money the schools and other capped bodies never get, so the homeowner figure is lower. A negative number in a 0% row means the district comes out slightly ahead: the cap formula spreads new construction elsewhere over a smaller base.</p>
   <div class="scroll">
-   <table id="sens">
-    <thead><tr><th>Inflation in the cap</th><th>Development without the TIF</th><th>Your total shift</th><th>Per year</th><th id="sens-fg">Levy growth District 28 forgoes</th></tr></thead>
+   <table class="stack" id="sens">
+    <thead><tr><th>Inflation in the cap</th><th>Development without the TIF</th><th>Your extra tax</th><th>Per year</th><th id="sens-fg">Levy growth District 28 forgoes</th></tr></thead>
     <tbody id="sb"></tbody>
    </table>
   </div>
@@ -268,13 +268,11 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="band dark">
  <div class="wrap mech">
   <div class="steps">
-   <h2>How the TIF's revenue is paid for</h2>
-   <h3>The base is frozen</h3>
-   <p>When the TIF starts, the county freezes the downtown parcels at their 2025 value. Only that frozen value counts toward the tax base of the schools, Village, park district and other bodies.</p>
-   <h3>New value pays the TIF</h3>
-   <p>Every dollar of value above the frozen amount is taxed at the full rate, but that tax goes to the TIF fund instead of the taxing bodies.</p>
+   <h2>How the TIF is paid for</h2>
+   <h3>Downtown is frozen at 2025</h3>
+   <p>The county counts only the downtown's 2025 value toward the schools', Village's and park district's tax base. Downtown owners still pay full tax on everything above it, but that part goes to the TIF fund.</p>
    <h3>Everyone's rate goes up</h3>
-   <p>Each body still needs its levy, but the TIF keeps the downtown's growth out of its base. Spread over less value, the levy needs a higher rate, and every property owner pays it. Under the state tax cap, capped bodies cannot fully recover the levy, so part of the cost becomes revenue they never receive.</p>
+   <p>The levies stay the same, now spread over less value, so the rate rises for every property owner. Under the state tax cap, capped bodies can't fully make up the difference, and part of the cost becomes revenue they never get.</p>
   </div>
   <div>
    <h3 id="m-title">Downtown taxable value in TY2050</h3>
@@ -299,10 +297,10 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <li>Parcels: the 113 PINs in Table A-2 of the Downtown Redevelopment Project Area TIF Designation Report (draft, August 11, 2026), base tax year 2025. Adoption timing: Village of Northbrook Community Education Series presentation (target Feb 9 to Mar 9, 2027).</li>
    <li>Tax data: <a href="https://github.com/ccao-data/ptaxsim">PTAXSIM</a>, the Cook County Assessor's tax bill database, version 2025.0.0. A recreation of its tax bill calculation matches the area's actual 2025 bills ($4,462,758) to within $0.06 per parcel, and the tax rates used match the Clerk's published rates. Tax-cap status and TY2025 cuts to the cap come from the same database.</li>
    <li>Typical homes: median assessed value of Village of Northbrook homes with a homeowner exemption, 3,529 in District 28 and 1,463 in District 30, times 10.</li>
-   <li>Method: under the tax cap, each capped body's levy grows by inflation and new property, the way the Property Tax Extension Limitation Law sets it, with and without the TIF. Home-rule bodies (Cook County, Consolidated Elections, the Village and its library) keep the same levy either way. Downtown growth follows a steady path to the report's TY2049 projection. The TIF's revenue always equals the tax shift on other taxpayers plus levy growth forgone plus taxes on development that exists only because of the TIF.</li>
+   <li>Method: under the tax cap, each capped body's levy grows by inflation and new property, the way the Property Tax Extension Limitation Law sets it, with and without the TIF. Home-rule bodies (Cook County, Consolidated Elections, the Village and its library) keep the same levy either way. Downtown growth follows a steady path to the report's TY2049 projection. The TIF's revenue always equals the extra tax on property owners, plus levy growth that capped bodies forgo, plus taxes on new buildings the TIF made possible.</li>
    <li>Not modeled here: statutory school payments and capital-cost payments from the TIF fund (the TIF budget allows up to $40M and $15M; the companion spreadsheet models them), the effect of a levy abatement on future tax-cap limits, the existing Northbrook Court II TIF in District 28, appeals and individual reassessments. Results are estimates, not tax bills.</li>
   </ul>
-  <p class="small">Independent analysis of a draft proposal. Not produced by or affiliated with the Village of Northbrook or any taxing body.</p>
+  <p class="small">Independent analysis. Not produced by or affiliated with the Village of Northbrook or any taxing body.</p>
  </div>
 </footer>
 
@@ -381,16 +379,16 @@ const pctOut=id=>Number($(id).value).toFixed(2).replace(/0$/,"")+"%";
 function render(){
  const p=params(),r=model(p),d=DIST[p.dist];last={p,r};
  const typical=Math.abs(p.mv-d.mv)<1&&p.exempt===10000,span=`TY${r.first} to TY${r.lastY}`;
- $("kick").textContent=`Proposed Northbrook Downtown TIF · independent estimate of property tax effects, ${span} · draft report, public hearing Jan 26, 2027`;
- $("headline").textContent=(typical?`A typical ${d.label} home`:`A ${usd(p.mv)} home in ${d.label}`)+`: an estimated ${usd(r.total)} property tax shift over the TIF's life`;
+ $("headline").textContent=`The TIF would cost `+(typical?`a typical ${d.short} home`:`a ${usd(p.mv)} home in ${d.short}`)+` about ${usd(r.total)} through ${r.lastY}`;
  $("billnote").textContent=`Estimated TY2025 tax bill: ${usd(r.bill25)}. Taxable value: ${Math.round(r.home).toLocaleString("en-US")} EAV.`;
  $("d30note").hidden=p.dist!=="d30";
- $("bighead").textContent=`Estimated property tax shift for your home, ${span}`;
+ $("bighead").textContent=`Your extra property tax, ${span}`;
  $("total").textContent=usd(r.total);
  $("bigsub").textContent=`Over ${r.years.length} tax years.`;
  $("f1").textContent=usd(r.avg);$("f2").textContent=usd(r.last.extra);$("f2l").textContent=`in TY${r.lastY}`;
  $("f3").textContent=pct(r.pct);$("f3l").textContent=`of the TY${r.lastY} bill`;
  if(p.mode==="fixed"){$("f4").textContent=mil(r.tifTotal);$("f4l").textContent="TIF revenue, all taxing bodies"}else{$("f4").textContent=mil(r.own.fg);$("f4l").textContent=`levy growth ${d.short} forgoes`}
+ $("tbl").classList.toggle("nofg",p.mode==="fixed");
  $("th-rate").textContent=`Rate increase, TY${r.lastY}`;
  // table
  const rows=r.ag.filter(a=>a.mem).sort((a,b)=>b.tif-a.tif);
@@ -400,7 +398,7 @@ function render(){
  $("tf").innerHTML=`<tr><td>Total</td><td>${pct(sum("rate"),3)}</td><td>${mil(sum("tif"))}</td><td>${usd(sum("mine"))}</td><td>${mil(sum("fg"))}</td><td>${up(sum("incLast"))}</td></tr>`;
  // verdict: the two ledgers
  $("v1").textContent=mil(r.tifTotal);
- $("v2").textContent=`Higher tax rates for property owners: ${mil(r.outT+r.rpaT)}.`+(p.mode==="ptell"||r.fgT>5e4?` Levy growth taxing bodies forgo${p.abate?" or abate":""}: ${mil(r.fgT)}.`:"")+(r.indT>5e4?` Taxes on development that exists only because of the TIF: ${mil(r.indT)}.`:"");
+ $("v2").textContent=`Higher tax rates for property owners: ${mil(r.outT+r.rpaT)}.`+(p.mode==="ptell"||r.fgT>5e4?` Levy growth taxing bodies forgo${p.abate?" or abate":""}: ${mil(r.fgT)}.`:"")+(r.indT>5e4?` Taxes on new buildings the TIF made possible: ${mil(r.indT)}.`:"");
  $("v3").textContent=(r.own.fg>5e4?`${d.label} forgoes ${mil(r.own.fg)} of levy growth. `:"")+`Its taxpayers outside the downtown pay ${mil(r.own.outside)} more on its rate.`+(r.payT>0?` Surplus payments to all bodies: ${mil(r.payT)}.`:"");
  // mechanism
  const L=r.last,scale=Math.max(L.E,L.CF);
@@ -436,7 +434,7 @@ function draw(){
  let s="";
  for(let v=0;v<=top;v+=step*Math.max(1,Math.round(top/step/4))){const y=H-pb-h(v);s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${pl-6}" y="${y+4}" text-anchor="end">$${v}</text>`}
  ys.forEach((y,i)=>{const x=pl+i*bw+bw*0.15,hh=h(y.extra);s+=`<rect x="${x.toFixed(1)}" y="${(H-pb-hh).toFixed(1)}" width="${(bw*0.7).toFixed(1)}" height="${hh.toFixed(1)}" fill="var(--brick)"><title>${y.year}: ${usd(y.extra)}</title></rect>`;
-  if(i%(W<480?6:4)===0||i===ys.length-1)s+=`<text x="${(pl+i*bw+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle">${y.year}</text>`});
+  const lastI=i===ys.length-1;if(i%(W<480?6:4)===0||lastI)s+=`<text x="${lastI?W-2:(pl+i*bw+bw/2).toFixed(1)}" y="${H-6}" text-anchor="${lastI?"end":"middle"}">${y.year}</text>`});
  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
@@ -456,7 +454,7 @@ for(const b of $("adopt").children)b.addEventListener("click",()=>{st.adopt=Numb
 $("reset").addEventListener("click",()=>{for(const k in DEF)$(k).value=DEF[k];$("ab").checked=false;st.mode="fixed";st.adopt=2027;render()});
 $("copy").addEventListener("click",async()=>{
  const {p,r}=last,d=DIST[p.dist];
- const txt=`Proposed Northbrook Downtown TIF (draft): a ${usd(p.mv)} home in ${d.label} would see an estimated property tax shift of about ${usd(r.total)} over TY${r.first}-TY${r.lastY} (${usd(r.last.extra)} in TY${r.lastY}). Taxing bodies would forgo about ${mil(r.fgT)} of levy growth, ${mil(r.own.fg)} of it ${d.label}'s. Assumes ${p.mode==="ptell"?"tax-capped levies (PTELL)":"fixed levies"} and that ${Math.round(p.butfor*100)}% of downtown development would happen without the TIF.`;
+ const txt=`Proposed Northbrook Downtown TIF (draft): a ${usd(p.mv)} home in ${d.label} would pay about ${usd(r.total)} more in property taxes over TY${r.first}-TY${r.lastY} (${usd(r.last.extra)} in TY${r.lastY}). Taxing bodies would forgo about ${mil(r.fgT)} of levy growth, ${mil(r.own.fg)} of it ${d.label}'s. Assumes ${p.mode==="ptell"?"tax-capped levies (PTELL)":"fixed levies"} and that ${Math.round(p.butfor*100)}% of downtown development would happen without the TIF.`;
  try{await navigator.clipboard.writeText(txt);$("toast").textContent="Copied."}catch(e){$("toast").textContent="Copy was blocked. Select the headline and copy it instead."}
  setTimeout(()=>$("toast").textContent="",3000);
 });
