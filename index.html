@@ -180,9 +180,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div>
   <aside class="verdict" id="verdict">
    <div>Where all of the TIF's revenue comes from</div>
-   <div class="vn" id="v1">$99.9M</div>
-   <p id="v2"></p>
-   <p class="small" id="v3"></p>
+   <div class="vn" id="v1">$109.9M</div>
+   <p id="v2">Higher tax rates for property owners: $109.9M.</p>
+   <p class="small" id="v3">Its taxpayers outside the downtown pay $44.6M more on its rate.</p>
   </aside>
  </div>
 </section>
@@ -287,7 +287,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="lab"><span>Without the TIF</span><span id="m-wo">$199.3M</span></div>
     <div class="sb"><i class="fz" id="mc1"></i><i class="ap" id="mc2"></i></div>
    </div>
-   <p id="m-text" style="margin-top:14px"></p>
+   <p id="m-text" style="margin-top:14px">In TY2050 the TIF holds $139.2M of taxable value out of the taxing bodies' base. The report projects $190.0M for TY2049; growth continues at the same rate to $199.3M in TY2050. Under the assumptions above, $139.2M of it would exist without the TIF.</p>
   </div>
  </div>
 </section>
@@ -408,7 +408,7 @@ function render(){
  $("m-with").textContent=mil(L.E);$("m-wo").textContent=mil(L.CF);
  $("mb1").style.width=(r.F/scale*100)+"%";$("mb2").style.width=(L.inc/scale*100)+"%";
  $("mc1").style.width=(Math.min(r.F,L.CF)/scale*100)+"%";$("mc2").style.width=(Math.max(0,L.CF-r.F)/scale*100)+"%";
- $("m-text").textContent=`In TY${r.lastY} the TIF holds ${mil(L.inc)} of taxable value out of the taxing bodies' base. Under the assumptions above, ${mil(Math.max(0,L.CF-r.F))} of it would exist without the TIF.`;
+ $("m-text").textContent=`In TY${r.lastY} the TIF holds ${mil(L.inc)} of taxable value out of the taxing bodies' base.`+(r.lastY!==2049?` The report projects ${mil(p.target)} for TY2049; growth continues at the same rate to ${mil(L.E)} in TY${r.lastY}.`:"")+` Under the assumptions above, ${mil(Math.max(0,L.CF-r.F))} of it would exist without the TIF.`;
  // controls
  $("bfo").textContent=$("bf").value+"%";$("tgo").textContent="$"+$("tg").value+"M";
  for(const id of ["ap","go","gl","cpi"])$(id+"o").textContent=pctOut(id);
