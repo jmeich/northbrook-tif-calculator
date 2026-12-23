@@ -121,6 +121,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .tabs a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:14px 0 16px}
 .facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:700;text-align:right}
+/* year-by-year table */
+.yr{font-variant-numeric:tabular-nums}.yr th,.yr td{padding:7px 12px}.yr th:nth-child(4),.yr td:nth-child(4){border-left:1px solid var(--rule)}
+@media(max-width:600px){.yr th,.yr td{padding:6px 7px}.yr th{font-size:13px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -365,12 +368,62 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </section>
 
 <section class="band">
+ <div class="wrap tablegrid">
+  <div>
+   <h2>The most the TIF would have to pay back</h2>
+   <p>If the condos get TIF help, state law makes the TIF fund pay the districts for the new students. The payment is capped every year, at 27% of the taxes the TIF collects on the condos for D28 and 13% for D225. If the condos don't get TIF help, the law doesn't require any payment, and Pulte's plan doesn't ask for TIF money.</p>
+   <p>On this schedule, the first payment couldn't come until the second half of 2031, after taxes on the first building are collected.</p>
+   <div class="scroll">
+    <table class="yr">
+     <thead><tr><th>Tax year</th><th>D28 loses</th><th>Most D28 could be owed</th><th>D225 loses</th><th>Most D225 could be owed</th></tr></thead>
+     <tbody>
+      <tr><td>2027</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+      <tr><td>2028</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+      <tr><td>2029</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+      <tr><td>2030</td><td>$192K</td><td>$141K</td><td>$121K</td><td>$68K</td></tr>
+      <tr><td>2031</td><td>$446K</td><td>$284K</td><td>$281K</td><td>$137K</td></tr>
+      <tr><td>2032</td><td>$647K</td><td>$430K</td><td>$407K</td><td>$207K</td></tr>
+      <tr><td>2033</td><td>$663K</td><td>$440K</td><td>$418K</td><td>$212K</td></tr>
+      <tr><td>2034</td><td>$680K</td><td>$451K</td><td>$429K</td><td>$217K</td></tr>
+      <tr><td>2035</td><td>$698K</td><td>$463K</td><td>$440K</td><td>$223K</td></tr>
+      <tr><td>2036</td><td>$716K</td><td>$474K</td><td>$451K</td><td>$228K</td></tr>
+      <tr><td>2037</td><td>$735K</td><td>$486K</td><td>$463K</td><td>$234K</td></tr>
+      <tr><td>2038</td><td>$754K</td><td>$497K</td><td>$476K</td><td>$239K</td></tr>
+      <tr><td>2039</td><td>$775K</td><td>$509K</td><td>$488K</td><td>$245K</td></tr>
+      <tr><td>2040</td><td>$796K</td><td>$522K</td><td>$502K</td><td>$251K</td></tr>
+      <tr><td>2041</td><td>$817K</td><td>$534K</td><td>$515K</td><td>$257K</td></tr>
+      <tr><td>2042</td><td>$840K</td><td>$547K</td><td>$529K</td><td>$263K</td></tr>
+      <tr><td>2043</td><td>$863K</td><td>$560K</td><td>$544K</td><td>$270K</td></tr>
+      <tr><td>2044</td><td>$887K</td><td>$573K</td><td>$559K</td><td>$276K</td></tr>
+      <tr><td>2045</td><td>$911K</td><td>$587K</td><td>$575K</td><td>$283K</td></tr>
+      <tr><td>2046</td><td>$937K</td><td>$601K</td><td>$591K</td><td>$289K</td></tr>
+      <tr><td>2047</td><td>$963K</td><td>$615K</td><td>$608K</td><td>$296K</td></tr>
+      <tr><td>2048</td><td>$991K</td><td>$629K</td><td>$625K</td><td>$303K</td></tr>
+      <tr><td>2049</td><td>$1,019K</td><td>$644K</td><td>$643K</td><td>$310K</td></tr>
+      <tr><td>2050</td><td>$1,048K</td><td>$659K</td><td>$662K</td><td>$317K</td></tr>
+     </tbody>
+     <tfoot><tr><td>Total</td><td>$16.4M</td><td>$10.6M</td><td>$10.3M</td><td>$5.1M</td></tr></tfoot>
+    </table>
+   </div>
+   <p class="small" style="margin-top:12px">Taxes are collected the year after the tax year. The actual payment is the smaller of this cap and the cost of the new students, so it could be less. Unused room doesn't carry over. A district has to file a claim every year between July and September, and one that takes the money gives up its right to challenge the TIF. Assumes all 150 condos get TIF help and their value grows 2.5% a year once built.</p>
+  </div>
+  <aside class="verdict">
+   <div>The most state law would require through 2050</div>
+   <div class="vn">$10.6M</div>
+   <p>to D28, which loses $16.4M</p>
+   <div class="vn">$5.1M</div>
+   <p>to D225, which loses $10.3M</p>
+  </aside>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel);border-top:1px solid var(--rule)">
  <div class="wrap">
   <h2>Before you quote these numbers</h2>
   <ul>
    <li>It's a loss only if the project would get built without the TIF. Pulte brought this plan to the Village in May 2026, before the TIF report came out in September, and its project narrative doesn't ask for TIF money.</li>
    <li>The schools get the students either way. Pulte's study puts the cost of educating them at $636,000 to $1.1 million a year.</li>
-   <li>If the condos do get TIF help, state law makes the TIF fund pay the districts back for new students, up to 27% (D28) and 13% (D225) of the tax growth from those condos. That isn't counted here.</li>
+   <li>The $26.7M doesn't subtract any payments from the TIF fund. The table above shows the most state law would require.</li>
    <li>When the TIF ends, the new value starts counting for the schools. They don't get back the money from the TIF years.</li>
    <li>Don't add this to the totals on the other tab. Those cover all of downtown.</li>
   </ul>
@@ -384,6 +437,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <li>Project values, school taxes and student counts: <a href="https://www.northbrook.il.us/DocumentCenter/View/11379/5---Fiscal-Study">the fiscal study Pulte submitted</a> (Gruen Gruen + Associates, September 2026). Values are used as given, with no inflation added.</li>
    <li>Timing: <a href="https://www.northbrook.il.us/DocumentCenter/View/11643/Project_Narrative_110626">Pulte's project narrative</a> (November 6, 2026), moved back a year because the application was withdrawn. One condo building a year from 2030, with the shops in 2031.</li>
    <li>Today's value and tax rates: PTAXSIM, tax year 2025, parcel 04-10-300-041-0000.</li>
+   <li>Payback caps: <a href="https://www.ilga.gov/documents/legislation/ilcs/documents/006500050K11-74.4-3.htm">65 ILCS 5/11-74.4-3(q)(7.5)(B)</a>. The Village's TIF presentation uses the same 27% and 13%. Each year's cap is that share of the condos' added value times the total tax rate in the main model.</li>
    <li>Lost revenue counts only the part of each district's rate that is under the tax cap: 2.708% of D28's 3.143%, and 1.714% of D225's 1.863%. It grows with the cap's inflation rate after each building is added.</li>
   </ul>
   <p class="small">Independent analysis. Not produced by or affiliated with the Village of Northbrook, Pulte or any taxing body.</p>
