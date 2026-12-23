@@ -84,7 +84,7 @@ tr.me td{background:var(--tint)}
 .agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
 .ctl{background:var(--panel);border:1px solid var(--rule);padding:16px}
 .ctl .vh{display:flex;justify-content:space-between;gap:10px;font-weight:700}
-.ctl output{color:var(--brick);font-size:20px}
+.ctl output{flex:none;color:var(--brick);font-size:20px}
 .ctl p{font-size:14px;color:var(--soft);margin:6px 0 0}
 input[type=range]{width:100%;accent-color:var(--brick);min-height:36px}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -154,7 +154,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
      <div><b id="f1">$227</b><span>average per year</span></div>
      <div><b id="f2">$472</b><span id="f2l">in TY2050</span></div>
      <div><b id="f3">1.6%</b><span id="f3l">of the TY2050 bill</span></div>
-     <div><b id="f4">$27.4M</b><span id="f4l">revenue District 28 loses to the TIF</span></div>
+     <div><b id="f4">$43.7M</b><span id="f4l">revenue D28 and D225 lose to the TIF</span></div>
     </div>
     <div class="chart">
      <h3>Extra tax each year</h3>
@@ -182,7 +182,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <div>Total TIF revenue</div>
    <div class="vn" id="v1">$100.6M</div>
    <p id="v2">Higher tax rates for property owners: $51.0M. Revenue the schools and other capped bodies lose: $49.6M.</p>
-   <p class="small" id="v3">School District 28 forgoes $27.4M of levy growth. Its taxpayers outside the downtown pay $13.3M more on its rate.</p>
+   <p class="small" id="v3">District 28 loses $27.4M and District 225 loses $16.3M. D28 and D225 taxpayers outside the downtown pay $21.3M more on those two rates.</p>
   </aside>
  </div>
 </section>
@@ -240,10 +240,10 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <button type="button" id="copy">Copy my results</button><span class="toast" id="toast" role="status"></span>
   </div>
   <h3 style="margin-top:28px">At two inflation rates in the tax cap</h3>
-  <p class="small">A negative number in a 0% row means the district comes out slightly ahead: the cap formula spreads new construction elsewhere over a smaller base.</p>
+  <p class="small">A negative number in a 0% row means the districts come out slightly ahead: the cap formula spreads new construction elsewhere over a smaller base.</p>
   <div class="scroll">
    <table class="stack" id="sens">
-    <thead><tr><th>Inflation in the cap</th><th>Development without the TIF</th><th>From higher rates now</th><th>Total, once recovered</th><th id="sens-fg">Revenue District 28 loses</th></tr></thead>
+    <thead><tr><th>Inflation in the cap</th><th>Development without the TIF</th><th>From higher rates now</th><th>Total, once recovered</th><th id="sens-fg">Revenue D28 and D225 lose</th></tr></thead>
     <tbody id="sb"></tbody>
    </table>
   </div>
@@ -310,7 +310,8 @@ const AG=[ // name, TY2025 extension, TY2025 taxable EAV, on tax codes [25032,25
  ["North Shore Mosquito Abatement District",1883207.03,27460003411,[1,1,1],0],
  ["Union Drainage District 1",28879.76,287332113,[0,1,0],0]
 ].map(([name,levy,eav,m,cap])=>({name,levy,eav,m,cap}));
-const DIST={d28:{label:"School District 28",short:"District 28",code:0,segs:[0,1],own:7,mv:686460},d30:{label:"School District 30",short:"District 30",code:2,segs:[2],own:8,mv:755000}};
+const HS=9; // District 225, the high school district for both options
+const DIST={d28:{label:"School District 28",short:"District 28",pair:"D28 and D225",code:0,segs:[0,1],own:7,mv:686460},d30:{label:"School District 30",short:"District 30",pair:"D30 and D225",code:2,segs:[2],own:8,mv:755000}};
 const EQ=3.03,LEVEL=0.10,Y0=2025,TY=2049,NP=0.008;
 function model(p){
  const F=SEG.reduce((a,b)=>a+b,0),g=Math.pow(p.target/F,1/(TY-Y0))-1,d=DIST[p.dist];
@@ -342,7 +343,7 @@ function model(p){
  const total=years.reduce((s,y)=>s+y.extra,0),rec=years.reduce((s,y)=>s+y.rec,0),both=total+rec;
  const bill25=home*ag.filter(a=>a.mem).reduce((s,a)=>s+a.rate,0);
  const last=years[years.length-1];
- return {F,g,home,bill25,years,total,rec,both,avg:both/years.length,last,pct:last.both/last.bill,tifTotal,outT,rpaT,indT,fgT,payT,ag,own:ag[d.own],first,lastY,dTif:years.reduce((s,y)=>s+y.dTif,0)};
+ return {F,g,home,bill25,years,total,rec,both,avg:both/years.length,last,pct:last.both/last.bill,tifTotal,outT,rpaT,indT,fgT,payT,ag,own:ag[d.own],hs:ag[HS],lost:ag[d.own].fg+ag[HS].fg,first,lastY,dTif:years.reduce((s,y)=>s+y.dTif,0)};
 }
 /*END*/
 const $=id=>document.getElementById(id);
@@ -371,18 +372,19 @@ function render(){
  $("bigsub").textContent=`${usd(r.total)} from higher tax rates under current law, plus ${usd(r.rec)} when the schools and other capped bodies make up the revenue the TIF keeps from them.`;
  $("f1").textContent=usd(r.avg);$("f2").textContent=usd(r.last.both);$("f2l").textContent=`in TY${r.lastY}`;
  $("f3").textContent=pct(r.pct);$("f3l").textContent=`of the TY${r.lastY} bill`;
- $("f4").textContent=mil(r.own.fg);$("f4l").textContent=`revenue ${d.short} loses to the TIF`;
+ $("f4").textContent=mil(r.lost);$("f4l").textContent=`revenue ${d.pair} lose to the TIF`;
  $("th-rate").textContent=`Rate increase, TY${r.lastY}`;
  // table
  const rows=r.ag.filter(a=>a.mem).sort((a,b)=>b.tif-a.tif);
  const mx=Math.max(...rows.map(a=>a.tif));
- $("tb").innerHTML=rows.map(a=>`<tr${a===r.own?' class="me"':''}><td>${a.name}</td><td>${pct(a.rate,3)}</td><td class="bar"><div class="bw"><i style="width:${(a.tif/mx*90).toFixed(1)}px"></i><em>${mil(a.tif)}</em></div></td><td>${usd(a.mine)}</td><td>${Math.abs(a.fg)<5e4?"none":mil(a.fg)}</td><td>${up(a.incLast)}</td></tr>`).join("");
+ $("tb").innerHTML=rows.map(a=>`<tr${a===r.own||a===r.hs?' class="me"':''}><td>${a.name}</td><td>${pct(a.rate,3)}</td><td class="bar"><div class="bw"><i style="width:${(a.tif/mx*90).toFixed(1)}px"></i><em>${mil(a.tif)}</em></div></td><td>${usd(a.mine)}</td><td>${Math.abs(a.fg)<5e4?"none":mil(a.fg)}</td><td>${up(a.incLast)}</td></tr>`).join("");
  const sum=k=>rows.reduce((s,a)=>s+a[k],0);
  $("tf").innerHTML=`<tr><td>Total</td><td>${pct(sum("rate"),3)}</td><td>${mil(sum("tif"))}</td><td>${usd(sum("mine"))}</td><td>${mil(sum("fg"))}</td><td>${up(sum("incLast"))}</td></tr>`;
  // verdict: the two ledgers
  $("v1").textContent=mil(r.tifTotal);
  $("v2").textContent=`Higher tax rates for property owners: ${mil(r.outT+r.rpaT)}.`+` Revenue the schools and other capped bodies lose: ${mil(r.fgT)}.`+(r.indT>5e4?` Taxes on new buildings the TIF made possible: ${mil(r.indT)}.`:"");
- $("v3").textContent=(r.own.fg>5e4?`${d.label} forgoes ${mil(r.own.fg)} of levy growth. `:"")+`Its taxpayers outside the downtown pay ${mil(r.own.outside)} more on its rate.`;
+ const lose=[[d.short,r.own.fg],["District 225",r.hs.fg]].filter(x=>x[1]>=5e4).map(([n,v])=>`${n} loses ${mil(v)}`).join(" and ");
+ $("v3").textContent=(lose?lose+". ":"")+`${d.pair} taxpayers outside the downtown pay ${mil(r.own.outside+r.hs.outside)} more on those two rates.`;
  // mechanism
  const L=r.last,scale=Math.max(L.E,L.CF);
  $("m-title").textContent=`Downtown taxable value in TY${r.lastY}`;
@@ -397,11 +399,11 @@ function render(){
  for(const b of $("presets").children)b.setAttribute("aria-pressed",String(b.dataset.v===$("bf").value));
  for(const b of $("adopt").children)b.setAttribute("aria-pressed",String(Number(b.dataset.v)===st.adopt));
  // sensitivity
- $("sens-fg").textContent=`Revenue ${d.short} loses`;
+ $("sens-fg").textContent=`Revenue ${d.pair} lose`;
  let s="";
  for(const c of [0.025,0.04])for(const bf of [0,.5,1]){
   const q=model({...p,cpi:c,butfor:bf}),cur=Math.abs(c-p.cpi)<1e-9&&Math.abs(bf-p.butfor)<1e-9;
-  s+=`<tr${cur?' class="me"':''}><td>${pct(c)}</td><td>${bf*100}%</td><td>${usd(q.total)}</td><td><b>${usd(q.both)}</b></td><td>${Math.abs(q.own.fg)<5e4?"none":mil(q.own.fg)}</td></tr>`;
+  s+=`<tr${cur?' class="me"':''}><td>${pct(c)}</td><td>${bf*100}%</td><td>${usd(q.total)}</td><td><b>${usd(q.both)}</b></td><td>${Math.abs(q.lost)<5e4?"none":mil(q.lost)}</td></tr>`;
  }
  $("sb").innerHTML=s;
  draw();
