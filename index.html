@@ -139,8 +139,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <fieldset>
      <legend>Your school districts</legend>
      <div class="seg" role="radiogroup">
-      <input type="radio" name="dist" id="d28" value="d28" checked><label for="d28">D28 and D225<small>Northbrook</small></label>
-      <input type="radio" name="dist" id="d30" value="d30"><label for="d30">D30 and D225<small>Northbrook/Glenview</small></label>
+      <input type="radio" name="dist" id="r28" value="d28" checked><label for="r28">D28 and D225<small>Northbrook</small></label>
+      <input type="radio" name="dist" id="r30" value="d30"><label for="r30">D30 and D225<small>Northbrook/Glenview</small></label>
      </div>
     </fieldset>
     <label class="l" for="mv">Your home's market value</label>
@@ -449,7 +449,7 @@ function model(p){
  return {F,g,home,bill25,years,total,rec,both,avg:both/years.length,last,pct:last.both/last.bill,tifTotal,outT,rpaT,indT,fgT,payT,ag,own:ag[d.own],hs:ag[HS],lost:ag[d.own].fg+ag[HS].fg,first,lastY,dTif:years.reduce((s,y)=>s+y.dTif,0)};
 }
 /*END*/
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id),btn=d=>$("r"+d.slice(1)); // district buttons: r28, r30, so #d28 and #d30 links don't scroll the page
 const usd=x=>(x<0?"-":"")+"$"+Math.abs(Math.round(x)).toLocaleString("en-US");
 const mil=x=>(x<0?"-":"")+"$"+(Math.abs(x)/1e6).toFixed(1)+"M";
 const pct=(x,d=1)=>(x*100).toFixed(d)+"%";
@@ -458,7 +458,7 @@ const DEF={bf:100,tg:190,ap:2.5,go:4,gl:4,cpi:2.5};
 const st={adopt:2027};
 let last=null;
 function params(){
- const dist=$("d30").checked?"d30":"d28";
+ const dist=$("r30").checked?"d30":"d28";
  const mv=Number(String($("mv").value).replace(/[^0-9.]/g,""))||0;
  const exempt=($("exh").checked?10000:0)+($("exs").checked?8000:0);
  return {dist,mv,exempt,butfor:$("bf").value/100,target:$("tg").value*1e6,app:$("ap").value/100,gO:$("go").value/100,gL:$("gl").value/100,cpi:$("cpi").value/100,adopt:st.adopt};
@@ -525,10 +525,10 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
 function setDist(id,fromHash){
- $(id).checked=true;$("mv").value=DIST[id].mv.toLocaleString("en-US");$("exh").checked=true;$("exs").checked=false;
+ btn(id).checked=true;$("mv").value=DIST[id].mv.toLocaleString("en-US");$("exh").checked=true;$("exs").checked=false;
  if(!fromHash&&location.hash!=="#"+id)location.hash=id;render();
 }
-for(const id of ["d28","d30"])$(id).addEventListener("change",e=>e.isTrusted?setDist(id):render());
+for(const id of ["d28","d30"])btn(id).addEventListener("change",e=>e.isTrusted?setDist(id):render());
 $("typical").addEventListener("click",()=>setDist(params().dist));
 $("calc").addEventListener("submit",e=>e.preventDefault());
 $("mv").addEventListener("input",render);
@@ -546,7 +546,7 @@ $("copy").addEventListener("click",async()=>{
 const TABS={tax:["t-tax","p-tax"],mp:["t-mp","p-mp"]};
 function show(v){for(const k in TABS){const [t,pn]=TABS[k].map($),on=k===v;pn.hidden=!on;if(on)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")}}
 for(const k in TABS)$(TABS[k][0]).addEventListener("click",()=>{show(k);scrollTo(0,0)});
-function fromHash(){const h=location.hash.slice(1);show(h==="meadow-plaza"?"mp":"tax");if((h==="d28"||h==="d30")&&!$(h).checked)setDist(h,true);else render()}
+function fromHash(){const h=location.hash.slice(1);show(h==="meadow-plaza"?"mp":"tax");if((h==="d28"||h==="d30")&&!btn(h).checked)setDist(h,true);else render()}
 addEventListener("hashchange",fromHash);
 fromHash();
 }
