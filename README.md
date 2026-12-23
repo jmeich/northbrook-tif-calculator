@@ -12,6 +12,7 @@ Open `index.html` in a browser, or visit the GitHub Pages site for this reposito
 - Levies: each body follows its TY2006 to TY2025 levy history. Districts 28, 30 and 225 and Oakton levied at the full limit the Property Tax Extension Limitation Law (PTELL) allows in every year, the Park District in 18 of 20 and Road and Bridge in 16, so their levies grow by inflation plus new property, with and without the TIF. The home-rule bodies (Cook County, Consolidated Elections, the Village and its library) and the capped bodies that usually levy below the limit keep the same levy either way.
 - The total for a home is the extra tax from higher rates under current law, plus what it would pay if the capped bodies raised their levies to make up the revenue the TIF keeps from them.
 - The TIF's revenue always equals the tax shift on other taxpayers, plus levy growth that capped bodies forgo, plus taxes on development that exists only because of the TIF.
+- Meadow Plaza tab: new school revenue D28 and D225 would lose if Pulte's 150-condo plan were built inside the TIF, using the values in Pulte's fiscal study and only the part of each district's rate that is under the PTELL cap.
 - Not modeled here: statutory school payments and capital-cost payments from the TIF fund (modeled in the companion spreadsheet), the effect of levy abatements on future PTELL limits, the Northbrook Court II TIF, special service areas and appeals. Results are estimates, not tax bills.
 
 Independent analysis. Not produced by or affiliated with the Village of Northbrook or any taxing body.

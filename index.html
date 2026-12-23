@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Northbrook TIF tax calculator</title>
-<meta name="claude:search" content="An interactive property tax calculator estimating how much more homeowners in Northbrook School Districts 28 and 30 would pay because of the proposed Downtown tax increment financing district. Enter a home value, pick a school district and adjust the assumptions to see the estimated yearly and total property tax shift and the levy growth taxing bodies forgo. Stone and brick-red civic report style with a bar chart and a ruled table.">
+<meta name="claude:search" content="An interactive property tax calculator estimating how much more homeowners in Northbrook School Districts 28 and 30 would pay because of the proposed Downtown tax increment financing district. Enter a home value, pick a school district and adjust the assumptions to see the estimated yearly and total property tax shift and the levy growth taxing bodies forgo. A second tab shows the school revenue lost if the Meadow Plaza project is built inside the TIF. Stone and brick-red civic report style with a bar chart and a ruled table.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Gr
 .band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch;text-wrap:balance}
 h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
 h3{font-size:19px;margin-bottom:6px}
 p{margin:0 0 12px;max-width:68ch}
@@ -111,10 +111,22 @@ ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px;max-width:80ch}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--rule)}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack tfoot tr{border-top:2px solid var(--ink)}.bw{justify-content:flex-start}}
 @media(prefers-reduced-motion:no-preference){.bw i,.sb i{transition:width .25s ease}}
+/* tabs */
+[hidden]{display:none!important}
+.tabs{background:var(--panel);border-bottom:1px solid var(--rule);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.tabs .wrap{display:flex;gap:28px}
+.tabs a{display:flex;align-items:center;min-height:50px;font-weight:700;color:var(--ink);text-decoration:none;border-block:4px solid transparent}
+.tabs a:hover{color:var(--brick)}
+.tabs a[aria-current]{color:var(--brick);border-bottom-color:var(--brick)}
+.tabs a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:14px 0 16px}
+.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:700;text-align:right}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#home" id="t-tax" aria-current="page">Your taxes</a><a href="#meadow-plaza" id="t-mp">Meadow Plaza</a></div></nav>
+<div id="p-tax">
 
 <header class="band">
  <div class="wrap">
@@ -288,6 +300,97 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <p class="small">Independent analysis. Not produced by or affiliated with the Village of Northbrook or any taxing body.</p>
  </div>
 </footer>
+</div>
+
+<div id="p-mp" hidden>
+<header class="band">
+ <div class="wrap">
+  <div class="kick">Meadow Plaza, 1901 Cherry Lane · based on Pulte's plan for 150 condos and shops</div>
+  <h1>If Meadow Plaza gets built inside the TIF, D28 and D225 would lose about $1.1 million a year</h1>
+  <p class="lede">The state tax cap lets a school district raise its levy when something new gets built. Inside a TIF, new buildings don't count until the TIF ends, and the tax on their added value goes to the TIF fund instead.</p>
+  <div class="top">
+   <div class="panel">
+    <h2>Pulte's plan</h2>
+    <dl class="facts">
+     <dt>Condos</dt><dd>150 (23 affordable)</dd>
+     <dt>Shops</dt><dd>2 buildings</dd>
+     <dt>Taxable value today</dt><dd>$7.08M</dd>
+     <dt>Taxable value when finished</dt><dd>$31.15M</dd>
+     <dt>New value</dt><dd>$24.07M</dd>
+    </dl>
+    <p class="small" style="margin:0">Pulte withdrew its application on December 2, 2026, and says it will file a new one. If the plan changes, these numbers will too.</p>
+   </div>
+   <div class="result">
+    <div class="big">
+     <div>School revenue lost to the TIF through 2050</div>
+     <div class="num">$26.7M</div>
+     <p>Assumes the first building is on the tax rolls in 2030 and 2.5% inflation in the tax cap. At 4%, the total is $34.0M.</p>
+    </div>
+    <div class="figs">
+     <div><b>$16.4M</b><span>District 28</span></div>
+     <div><b>$10.3M</b><span>District 225</span></div>
+     <div><b>$1.06M</b><span>a year once it's finished, at 2025 rates</span></div>
+     <div><b>21 to 36</b><span>new students to educate</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" style="background:var(--panel);border-block:1px solid var(--rule)">
+ <div class="wrap tablegrid">
+  <div>
+   <h2>One year of school taxes on the finished project</h2>
+   <p class="small">At 2025 tax rates. Amounts are rounded, so a column can be off by a dollar.</p>
+   <div class="scroll">
+    <table class="stack">
+     <thead><tr><th>Where it goes</th><th>D28</th><th>D225</th><th>Both</th></tr></thead>
+     <tbody>
+      <tr><td>Already paid on the shopping center today. The schools keep this.</td><td>$222,397</td><td>$131,810</td><td>$354,208</td></tr>
+      <tr class="me"><td><b>New revenue the schools lose to the TIF</b></td><td><b>$651,747</b></td><td><b>$412,628</b></td><td><b>$1,064,375</b></td></tr>
+      <tr><td>Bond and other fixed payments. These go to the TIF too, so other taxpayers cover them.</td><td>$104,869</td><td>$35,803</td><td>$140,672</td></tr>
+     </tbody>
+     <tfoot><tr><td>Total, same as Pulte's own study</td><td>$979,013</td><td>$580,242</td><td>$1,559,255</td></tr></tfoot>
+    </table>
+   </div>
+  </div>
+  <aside class="verdict">
+   <div>What the schools would collect from the finished site each year</div>
+   <div class="vn">$1.42M</div>
+   <p>without a TIF</p>
+   <div class="vn">$354,000</div>
+   <p>with one</p>
+  </aside>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Before you quote these numbers</h2>
+  <ul>
+   <li>It's a loss only if the project would get built without the TIF. Pulte brought this plan to the Village in May 2026, before the TIF report came out in September, and its project narrative doesn't ask for TIF money.</li>
+   <li>The schools get the students either way. Pulte's study puts the cost of educating them at $636,000 to $1.1 million a year.</li>
+   <li>If the condos do get TIF help, state law makes the TIF fund pay the districts back for new students, up to 27% (D28) and 13% (D225) of the tax growth from those condos. That isn't counted here.</li>
+   <li>When the TIF ends, the new value starts counting for the schools. They don't get back the money from the TIF years.</li>
+   <li>Don't add this to the totals on the other tab. Those cover all of downtown.</li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band" style="border-top:1px solid var(--rule)">
+ <div class="wrap">
+  <h2>Sources and method</h2>
+  <ul>
+   <li>Project values, school taxes and student counts: <a href="https://www.northbrook.il.us/DocumentCenter/View/11379/5---Fiscal-Study">the fiscal study Pulte submitted</a> (Gruen Gruen + Associates, September 2026). Values are used as given, with no inflation added.</li>
+   <li>Timing: <a href="https://www.northbrook.il.us/DocumentCenter/View/11643/Project_Narrative_110626">Pulte's project narrative</a> (November 6, 2026), moved back a year because the application was withdrawn. One condo building a year from 2030, with the shops in 2031.</li>
+   <li>Today's value and tax rates: PTAXSIM, tax year 2025, parcel 04-10-300-041-0000.</li>
+   <li>Lost revenue counts only the part of each district's rate that is under the tax cap: 2.708% of D28's 3.143%, and 1.714% of D225's 1.863%. It grows with the cap's inflation rate after each building is added.</li>
+  </ul>
+  <p class="small">Independent analysis. Not produced by or affiliated with the Village of Northbrook, Pulte or any taxing body.</p>
+ </div>
+</footer>
+</div>
+
 
 <script>
 {
@@ -440,7 +543,10 @@ $("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(txt);$("toast").textContent="Copied."}catch(e){$("toast").textContent="Copy was blocked. Select the headline and copy it instead."}
  setTimeout(()=>$("toast").textContent="",3000);
 });
-function fromHash(){const h=location.hash.slice(1);if(h==="d28"||h==="d30")setDist(h,true);else render()}
+const TABS={tax:["t-tax","p-tax"],mp:["t-mp","p-mp"]};
+function show(v){for(const k in TABS){const [t,pn]=TABS[k].map($),on=k===v;pn.hidden=!on;if(on)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")}}
+for(const k in TABS)$(TABS[k][0]).addEventListener("click",()=>{show(k);scrollTo(0,0)});
+function fromHash(){const h=location.hash.slice(1);show(h==="meadow-plaza"?"mp":"tax");if((h==="d28"||h==="d30")&&!$(h).checked)setDist(h,true);else render()}
 addEventListener("hashchange",fromHash);
 fromHash();
 }
