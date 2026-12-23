@@ -121,6 +121,10 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .tabs a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:14px 0 16px}
 .facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:700;text-align:right}
+/* school payment */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:6px clamp(20px,3vw,40px);margin-top:20px}
+.two p+h3{margin-top:18px}.gap{margin-top:26px}
+@media(max-width:600px){.ex th,.ex td{padding:8px 7px}}
 /* year-by-year table */
 .yr{font-variant-numeric:tabular-nums}.yr th,.yr td{padding:7px 12px}.yr th:nth-child(4),.yr td:nth-child(4){border-left:1px solid var(--rule)}
 @media(max-width:600px){.yr th,.yr td{padding:6px 7px}.yr th{font-size:13px}}
@@ -370,9 +374,41 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="band">
  <div class="wrap tablegrid">
   <div>
-   <h2>The most the TIF would have to pay back</h2>
-   <p>If the condos get TIF help, state law makes the TIF fund pay the districts for the new students. The payment is capped every year, at 27% of the taxes the TIF collects on the condos for D28 and 13% for D225. If the condos don't get TIF help, the law doesn't require any payment, and Pulte's plan doesn't ask for TIF money.</p>
-   <p>On this schedule, the first payment couldn't come until the second half of 2031, after taxes on the first building are collected.</p>
+   <h2>What the TIF could pay back for new students</h2>
+   <p>Illinois law has a school payment for housing built with TIF help. It's designed to offset the cost of educating the children who live there. It doesn't replace the tax revenue the schools lose.</p>
+   <div class="two">
+    <div>
+     <h3>How it's figured</h3>
+     <p>The payment is based on how many students live in the property. Each year, a district counts the students in the condos who are new to it and multiplies by its average cost per student. Any extra state aid it gets for them is subtracted.</p>
+     <p>The law also caps the payment each year, at 27% of the taxes the TIF collects on the condos for D28 and 13% for D225. With all the condos finished, D28 would reach its cap at about 15 students and D225 at about 7. The district covers the cost of any students beyond that.</p>
+    </div>
+    <div>
+     <h3>When it applies</h3>
+     <p>Only if the condos get TIF help. That means TIF money for the developer, or for infrastructure on the site. Pulte's plan doesn't ask for TIF money. Without it, the law doesn't require a payment, no matter how many students move in.</p>
+     <p>The Village's draft TIF budget has $40 million for these payments across all of downtown. The Village calls the budget an upper limit, not a commitment.</p>
+     <h3>How a district gets it</h3>
+     <p>It has to file a claim every year between July and September, or it loses that year's payment. A district that takes the money gives up its right to challenge the TIF.</p>
+    </div>
+   </div>
+   <h3 class="gap">What one year could look like</h3>
+   <p>This uses the student counts in Pulte's study and 2025 tax rates, with all 150 condos finished and getting TIF help.</p>
+   <div class="scroll">
+    <table class="ex">
+     <thead><tr><th>One year</th><th>D28</th><th>D225</th></tr></thead>
+     <tbody>
+      <tr><td>New students living in the condos</td><td>15.5 to 22.2</td><td>5.6 to 14.1</td></tr>
+      <tr><td>Average cost per student</td><td>$28,869</td><td>$30,355</td></tr>
+      <tr><td>Cost of the new students</td><td>$447,000 to $641,000</td><td>$170,000 to $428,000</td></tr>
+      <tr><td>Cap on the payment</td><td>$437,000</td><td>$211,000</td></tr>
+      <tr class="me"><td><b>What the TIF would pay</b></td><td><b>$437,000</b></td><td><b>$170,000 to $211,000</b></td></tr>
+      <tr><td>New revenue lost to the TIF, from the table above</td><td>$652,000</td><td>$413,000</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <p style="margin-top:12px">The payment helps with the cost of the new students, but it's less than the new revenue either district loses. If few children move in, the payment is small, and the lost revenue stays the same.</p>
+   <p class="small">Cost per student is each district's 2024–25 tuition charge from the state, the figure the law calls for. It's a little lower than the cost in Pulte's study. No state aid is subtracted here.</p>
+   <h3 class="gap">The most each district could be owed, by year</h3>
+   <p>This is the cap for each year, next to what each district loses. On this schedule, the first payment couldn't come until the second half of 2031, after taxes on the first building are collected.</p>
    <div class="scroll">
     <table class="yr">
      <thead><tr><th>Tax year</th><th>D28 loses</th><th>Most D28 could be owed</th><th>D225 loses</th><th>Most D225 could be owed</th></tr></thead>
@@ -405,7 +441,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
      <tfoot><tr><td>Total</td><td>$16.4M</td><td>$10.6M</td><td>$10.3M</td><td>$5.1M</td></tr></tfoot>
     </table>
    </div>
-   <p class="small" style="margin-top:12px">Taxes are collected the year after the tax year. The actual payment is the smaller of this cap and the cost of the new students, so it could be less. Unused room doesn't carry over. A district has to file a claim every year between July and September, and one that takes the money gives up its right to challenge the TIF. Assumes all 150 condos get TIF help and their value grows 2.5% a year once built.</p>
+   <p class="small" style="margin-top:12px">Taxes are collected the year after the tax year. The actual payment is the smaller of this cap and the cost of the new students, so it could be less. Unused room under the cap doesn't carry over. Assumes all 150 condos get TIF help and their value grows 2.5% a year once built.</p>
   </div>
   <aside class="verdict">
    <div>The most state law would require through 2050</div>
@@ -437,7 +473,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <li>Project values, school taxes and student counts: <a href="https://www.northbrook.il.us/DocumentCenter/View/11379/5---Fiscal-Study">the fiscal study Pulte submitted</a> (Gruen Gruen + Associates, September 2026). Values are used as given, with no inflation added.</li>
    <li>Timing: <a href="https://www.northbrook.il.us/DocumentCenter/View/11643/Project_Narrative_110626">Pulte's project narrative</a> (November 6, 2026), moved back a year because the application was withdrawn. One condo building a year from 2030, with the shops in 2031.</li>
    <li>Today's value and tax rates: PTAXSIM, tax year 2025, parcel 04-10-300-041-0000.</li>
-   <li>Payback caps: <a href="https://www.ilga.gov/documents/legislation/ilcs/documents/006500050K11-74.4-3.htm">65 ILCS 5/11-74.4-3(q)(7.5)(B)</a>. The Village's TIF presentation uses the same 27% and 13%. Each year's cap is that share of the condos' added value times the total tax rate in the main model.</li>
+   <li>Payment for new students: <a href="https://www.ilga.gov/documents/legislation/ilcs/documents/006500050K11-74.4-3.htm">65 ILCS 5/11-74.4-3(q)(7.5)(B)</a>. The Village's TIF presentation (slides 16 to 18) has the $40 million budget line and uses the same formula, the same 27% and 13%, and the same state source for cost per student. Each year's cap is that share of the condos' added value times the total tax rate in the main model. The one-year example uses the 2025 rate, 7.423%.</li>
+   <li>Average cost per student: the 2024–25 tuition charge on the Illinois State Board of Education's <a href="https://www.isbe.net/Documents/SY25-26-Tuition-Cost-Sheet-Data.pdf">tuition cost sheet</a>.</li>
    <li>Lost revenue counts only the part of each district's rate that is under the tax cap: 2.708% of D28's 3.143%, and 1.714% of D225's 1.863%. It grows with the cap's inflation rate after each building is added.</li>
   </ul>
   <p class="small">Independent analysis. Not produced by or affiliated with the Village of Northbrook, Pulte or any taxing body.</p>
