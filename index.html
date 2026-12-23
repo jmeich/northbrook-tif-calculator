@@ -81,7 +81,7 @@ tr.me td{background:var(--tint)}
 .verdict{border-top:4px solid var(--brick);padding-top:12px}
 .verdict .vn{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1;color:var(--brick);margin:6px 0 8px}
 /* assumptions */
-.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:18px}
 .ctl{background:var(--panel);border:1px solid var(--rule);padding:16px}
 .ctl .vh{display:flex;justify-content:space-between;gap:10px;font-weight:700}
 .ctl output{flex:none;color:var(--brick);font-size:20px}
@@ -96,11 +96,10 @@ input[type=range]{width:100%;accent-color:var(--brick);min-height:36px}
 .stackbar .lab{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px;margin-bottom:6px}
 .sb{display:flex;height:42px;background:transparent;border:2px solid var(--onbrick)}
 .sb i{display:block;height:100%}
-.sb .fz{background:rgba(255,255,255,.35)}.sb .inc{background:#fff}
-.sb .ap{background:rgba(255,255,255,.7)}
+.sb .fz{background:rgba(255,255,255,.35)}.sb .inc{flex:1;background:#fff}
 .key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
 .key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid #fff}
-.key .k1::before{background:rgba(255,255,255,.35)}.key .k2::before{background:rgba(255,255,255,.7)}.key .k3::before{background:#fff}
+.key .k1::before{background:rgba(255,255,255,.35)}.key .k3::before{background:#fff}
 .steps p{max-width:60ch}
 .steps h3{margin-top:14px}
 .small{font-size:14px;color:var(--soft)}
@@ -209,7 +208,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="band" id="assumptions">
  <div class="wrap">
   <h2>Change the assumptions</h2>
-  <p>The biggest question is how much downtown growth would happen without the TIF. The Village's consultant says almost none would.</p>
+  <p>Every number here compares the same downtown growth with the TIF and without it. The TIF takes the tax on that growth no matter what caused it.</p>
   <div class="agrid">
    <div class="ctl">
     <div class="vh"><span>Year the TIF is adopted</span><output id="ado">2027</output></div>
@@ -219,16 +218,6 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     </div>
     <p>State law runs the TIF through taxes levied in the 23rd year after adoption: TY2050 for a 2027 adoption.</p>
    </div>
-   <div class="ctl" style="grid-column:1/-1">
-    <div class="vh"><label for="bf">Share of new downtown development that would happen without the TIF</label><output id="bfo">100%</output></div>
-    <input type="range" id="bf" min="0" max="100" step="5" value="100">
-    <div class="presets" id="presets">
-     <button type="button" data-v="100" aria-pressed="true">All of it</button>
-     <button type="button" data-v="50" aria-pressed="false">Half</button>
-     <button type="button" data-v="0" aria-pressed="false">None (the report's "but for" finding)</button>
-    </div>
-    <p>At 100% the growth would have happened anyway, so all of it counts. At 0% it happens only because of the TIF, so only existing buildings' appreciation counts.</p>
-   </div>
    <div class="ctl">
     <div class="vh"><label for="tg">Report's projected downtown value, TY2049</label><output id="tgo">$190M</output></div>
     <input type="range" id="tg" min="80" max="300" step="5" value="190">
@@ -237,7 +226,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <div class="ctl">
     <div class="vh"><label for="ap">Yearly appreciation of existing downtown property</label><output id="apo">2.5%</output></div>
     <input type="range" id="ap" min="0" max="6" step="0.25" value="2.5">
-    <p>Downtown ran from -8.4% to +6.2% a year over TY2020 to TY2025.</p>
+    <p>Downtown ran from -8.4% to +6.2% a year over TY2020 to TY2025. Growth beyond this counts as new construction.</p>
    </div>
    <div class="ctl">
     <div class="vh"><label for="go">Yearly growth of taxable value elsewhere</label><output id="goo">4.0%</output></div>
@@ -259,10 +248,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <button type="button" id="copy">Copy my results</button><span class="toast" id="toast" role="status"></span>
   </div>
   <h3 style="margin-top:28px">At two inflation rates in the tax cap</h3>
-  <p class="small">A negative number in a 0% row means the districts come out slightly ahead: the cap formula spreads new construction elsewhere over a smaller base.</p>
   <div class="scroll">
    <table class="stack" id="sens">
-    <thead><tr><th>Inflation in the cap</th><th>Development without the TIF</th><th>From higher rates now</th><th>Total, once recovered</th><th id="sens-fg">Revenue D28 and D225 lose</th></tr></thead>
+    <thead><tr><th>Inflation in the cap</th><th>From higher rates now</th><th>Total, once recovered</th><th id="sens-fg">Revenue D28 and D225 lose</th></tr></thead>
     <tbody id="sb"></tbody>
    </table>
   </div>
@@ -284,12 +272,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="lab"><span>With the TIF</span><span id="m-with">$199.3M</span></div>
     <div class="sb"><i class="fz" id="mb1"></i><i class="inc" id="mb2"></i></div>
    </div>
-   <div class="key"><span class="k1">Frozen value, counts for taxing bodies</span><span class="k3">Increment, pays the TIF</span><span class="k2">Value that would exist anyway</span></div>
+   <div class="key"><span class="k1">Counts for the taxing bodies</span><span class="k3">Increment, pays the TIF</span></div>
    <div class="stackbar" style="margin-top:22px">
     <div class="lab"><span>Without the TIF</span><span id="m-wo">$199.3M</span></div>
-    <div class="sb"><i class="fz" id="mc1"></i><i class="ap" id="mc2"></i></div>
+    <div class="sb"><i class="fz" style="width:100%"></i></div>
    </div>
-   <p id="m-text" style="margin-top:14px">In TY2050 the TIF holds $139.2M of taxable value out of the taxing bodies' base. The report projects $190.0M for TY2049; growth continues at the same rate to $199.3M in TY2050. Under the assumptions above, $139.2M of it would exist without the TIF.</p>
+   <p id="m-text" style="margin-top:14px">In TY2050 the TIF holds $139.2M of taxable value out of the taxing bodies' base. Without the TIF, that value would count like any other property. The report projects $190.0M for TY2049; growth continues at the same rate to $199.3M in TY2050.</p>
   </div>
  </div>
 </section>
@@ -301,7 +289,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <li>Parcels: the 113 PINs in Table A-2 of the Downtown Redevelopment Project Area TIF Designation Report (draft, August 11, 2026), base tax year 2025. Adoption timing: Village of Northbrook Community Education Series presentation (target Feb 9 to Mar 9, 2027).</li>
    <li>Tax data: <a href="https://github.com/ccao-data/ptaxsim">PTAXSIM</a>, the Cook County Assessor's tax bill database, version 2025.0.0. A recreation of its tax bill calculation matches the area's actual 2025 bills ($4,462,758) to within $0.06 per parcel, and the tax rates used match the Clerk's published rates. Tax-cap status and TY2025 cuts to the cap come from the same database.</li>
    <li>Typical homes: median assessed value of Village of Northbrook homes with a homeowner exemption, 3,529 in District 28 and 1,463 in District 30, times 10.</li>
-   <li>Method: each body follows how it has actually levied. Districts 28 and 30, High School District 225 and Oakton have levied at the full limit the state tax cap (PTELL) allows every year from 2006 to 2025, the Park District in 18 of 20 years and Road and Bridge in 16. That is standard practice under the cap, since a district that levies less can lose that growth for good. The part of their levies under the cap grows by inflation and new property, with and without the TIF. The part outside it, mostly bond payments, stays at its 2025 dollar amount. Cook County, Consolidated Elections, the Village, its library and the bodies that usually levy below the cap keep the same levy either way. "Once recovered" adds what a home would pay if the capped bodies raised their levies to make up the revenue the TIF keeps from them. Downtown growth follows a steady path to the report's TY2049 projection. The TIF's revenue always equals the extra tax on property owners, plus the revenue capped bodies lose, plus taxes on new buildings the TIF made possible.</li>
+   <li>Method: each body follows how it has actually levied. Districts 28 and 30, High School District 225 and Oakton have levied at the full limit the state tax cap (PTELL) allows every year from 2006 to 2025, the Park District in 18 of 20 years and Road and Bridge in 16. That is standard practice under the cap, since a district that levies less can lose that growth for good. The part of their levies under the cap grows by inflation and new property, with and without the TIF. The part outside it, mostly bond payments, stays at its 2025 dollar amount. Cook County, Consolidated Elections, the Village, its library and the bodies that usually levy below the cap keep the same levy either way. "Once recovered" adds what a home would pay if the capped bodies raised their levies to make up the revenue the TIF keeps from them. Downtown growth follows a steady path to the report's TY2049 projection. The TIF's revenue always equals the extra tax on property owners plus the revenue capped bodies lose.</li>
+   <li>What's compared: the same downtown growth with the TIF and without it. The designation report says the redevelopment most likely wouldn't happen without public money. These figures don't test that claim.</li>
    <li>Not modeled here: statutory school payments and capital-cost payments from the TIF fund (the TIF budget allows up to $40M and $15M; the companion spreadsheet models them), the effect of a levy abatement on future tax-cap limits, the existing Northbrook Court II TIF in District 28, appeals and individual reassessments. Results are estimates, not tax bills.</li>
   </ul>
   <p class="small">Independent analysis. Not produced by or affiliated with the Village of Northbrook or any taxing body.</p>
@@ -457,7 +446,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <div class="wrap">
   <h2>Before you quote these numbers</h2>
   <ul>
-   <li>It's a loss only if the project would get built without the TIF. Pulte brought this plan to the Village in May 2026, before the TIF report came out in September, and its project narrative doesn't ask for TIF money.</li>
+   <li>These numbers compare the same project inside and outside the TIF. Pulte brought the plan to the Village in May 2026, before the TIF report came out in September, and its project narrative doesn't ask for TIF money.</li>
    <li>The schools get the students either way. Pulte's study puts the cost of educating them at $636,000 to $1.1 million a year.</li>
    <li>The $26.7M doesn't subtract any payments from the TIF fund. The table above shows the most state law would require.</li>
    <li>When the TIF ends, the new value starts counting for the schools. They don't get back the money from the TIF years.</li>
@@ -513,15 +502,15 @@ function model(p){
  const share=d.segs.reduce((a,k)=>a+SEG[k],0)/F;
  const home=Math.max(0,p.mv*LEVEL*EQ-p.exempt);
  const ag=AG.map(a=>{const Fa=a.m.reduce((s,f,k)=>s+f*SEG[k],0);return {...a,Fa,sh:Fa/F,O:a.eav-Fa,rate:a.levy/a.eav,mem:a.m[d.code]===1,capT:a.levy-a.non,capC:a.levy-a.non,tif:0,outside:0,mine:0,fg:0,pay:0,incLast:0}});
- const years=[];let tifTotal=0,outT=0,rpaT=0,indT=0,fgT=0,payT=0,Jp=0;
+ const years=[];let tifTotal=0,outT=0,rpaT=0,fgT=0,payT=0,Jp=0;
  for(let y=2026;y<=2050;y++){
   const n=y-Y0,G=(y>=first&&y<=lastY)?1:0;
-  const H=F*Math.pow(1+g,n),A=F*Math.pow(1+p.app,n),J=Math.max(0,H-A),K=Math.min(H,A+p.butfor*J);
-  const Lnew=Math.max(0,p.butfor*J-(n===1?0:p.butfor*Jp));Jp=J;
-  const M=G*(H-F),N=G?F:K,ht=home*Math.pow(1+hg,n);
+  // downtown grows the same way with and without the TIF; growth beyond appreciation is new property in the cap formula
+  const H=F*Math.pow(1+g,n),J=Math.max(0,H-F*Math.pow(1+p.app,n)),Lnew=Math.max(0,J-Jp);Jp=J;
+  const M=G*(H-F),N=G?F:H,ht=home*Math.pow(1+hg,n);
   let extra=0,bill=0,dTif=0,rec=0;
   for(const a of ag){
-   const Ot=a.O*Math.pow(1+p.gO,n),BT=Ot+a.sh*N,BC=Ot+a.sh*K,fixed=a.levy*Math.pow(1+p.gL,n);
+   const Ot=a.O*Math.pow(1+p.gO,n),BT=Ot+a.sh*N,BC=Ot+a.sh*H,fixed=a.levy*Math.pow(1+p.gL,n);
    let LT=fixed,LC=fixed;
    if(a.cap){ // the capped part grows by inflation and new property; the rest stays at its TY2025 dollars
     a.capT*=(1+p.cpi)*BT/(BT-NP*Ot-a.sh*(1-G)*Lnew);a.capC*=(1+p.cpi)*BC/(BC-NP*Ot-a.sh*Lnew);
@@ -530,16 +519,16 @@ function model(p){
    const rT=LT/BT,rC=LC/BC,dr=G*(rT-rC);
    const tif=rT*a.sh*M,fg=G*(LC-LT);
    a.tif+=tif;a.fg+=fg;a.outside+=dr*Ot;tifTotal+=tif;fgT+=fg;outT+=dr*Ot;
-   rpaT+=dr*a.sh*K;indT+=G*rT*a.sh*(H-K);
+   rpaT+=dr*a.sh*H;
    if(y===lastY)a.incLast=dr;
    if(a.mem){const x=ht*dr;a.mine+=x;extra+=x;bill+=ht*rT;dTif+=rT*M*share;rec+=ht*fg/BT}
   }
-  if(G)years.push({year:y,extra,rec,both:extra+rec,bill,E:H,CF:K,inc:M,dTif});
+  if(G)years.push({year:y,extra,rec,both:extra+rec,bill,E:H,inc:M,dTif});
  }
  const total=years.reduce((s,y)=>s+y.extra,0),rec=years.reduce((s,y)=>s+y.rec,0),both=total+rec;
  const bill25=home*ag.filter(a=>a.mem).reduce((s,a)=>s+a.rate,0);
  const last=years[years.length-1];
- return {F,g,home,bill25,years,total,rec,both,avg:both/years.length,last,pct:last.both/last.bill,tifTotal,outT,rpaT,indT,fgT,payT,ag,own:ag[d.own],hs:ag[HS],lost:ag[d.own].fg+ag[HS].fg,first,lastY,dTif:years.reduce((s,y)=>s+y.dTif,0)};
+ return {F,g,home,bill25,years,total,rec,both,avg:both/years.length,last,pct:last.both/last.bill,tifTotal,outT,rpaT,fgT,payT,ag,own:ag[d.own],hs:ag[HS],lost:ag[d.own].fg+ag[HS].fg,first,lastY,dTif:years.reduce((s,y)=>s+y.dTif,0)};
 }
 /*END*/
 const $=id=>document.getElementById(id),btn=d=>$("r"+d.slice(1)); // district buttons: r28, r30, so #d28 and #d30 links don't scroll the page
@@ -547,14 +536,14 @@ const usd=x=>(x<0?"-":"")+"$"+Math.abs(Math.round(x)).toLocaleString("en-US");
 const mil=x=>(x<0?"-":"")+"$"+(Math.abs(x)/1e6).toFixed(1)+"M";
 const pct=(x,d=1)=>(x*100).toFixed(d)+"%";
 const up=x=>x<0.000005?"under 0.001%":"+"+pct(x,3);
-const DEF={bf:100,tg:190,ap:2.5,go:4,gl:4,cpi:2.5};
+const DEF={tg:190,ap:2.5,go:4,gl:4,cpi:2.5};
 const st={adopt:2027};
 let last=null;
 function params(){
  const dist=$("r30").checked?"d30":"d28";
  const mv=Number(String($("mv").value).replace(/[^0-9.]/g,""))||0;
  const exempt=($("exh").checked?10000:0)+($("exs").checked?8000:0);
- return {dist,mv,exempt,butfor:$("bf").value/100,target:$("tg").value*1e6,app:$("ap").value/100,gO:$("go").value/100,gL:$("gl").value/100,cpi:$("cpi").value/100,adopt:st.adopt};
+ return {dist,mv,exempt,target:$("tg").value*1e6,app:$("ap").value/100,gO:$("go").value/100,gL:$("gl").value/100,cpi:$("cpi").value/100,adopt:st.adopt};
 }
 const pctOut=id=>Number($(id).value).toFixed(2).replace(/0$/,"")+"%";
 function render(){
@@ -578,28 +567,26 @@ function render(){
  $("tf").innerHTML=`<tr><td>Total</td><td>${pct(sum("rate"),3)}</td><td>${mil(sum("tif"))}</td><td>${usd(sum("mine"))}</td><td>${mil(sum("fg"))}</td><td>${up(sum("incLast"))}</td></tr>`;
  // verdict: the two ledgers
  $("v1").textContent=mil(r.tifTotal);
- $("v2").textContent=`Higher tax rates for property owners: ${mil(r.outT+r.rpaT)}.`+` Revenue the schools and other capped bodies lose: ${mil(r.fgT)}.`+(r.indT>5e4?` Taxes on new buildings the TIF made possible: ${mil(r.indT)}.`:"");
+ $("v2").textContent=`Higher tax rates for property owners: ${mil(r.outT+r.rpaT)}.`+` Revenue the schools and other capped bodies lose: ${mil(r.fgT)}.`;
  const lose=[[d.short,r.own.fg],["District 225",r.hs.fg]].filter(x=>x[1]>=5e4).map(([n,v])=>`${n} loses ${mil(v)}`).join(" and ");
  $("v3").textContent=(lose?lose+". ":"")+`${d.pair} taxpayers outside the downtown pay ${mil(r.own.outside+r.hs.outside)} more on those two rates.`;
  // mechanism
- const L=r.last,scale=Math.max(L.E,L.CF);
+ const L=r.last;
  $("m-title").textContent=`Downtown taxable value in TY${r.lastY}`;
- $("m-with").textContent=mil(L.E);$("m-wo").textContent=mil(L.CF);
- $("mb1").style.width=(r.F/scale*100)+"%";$("mb2").style.width=(L.inc/scale*100)+"%";
- $("mc1").style.width=(Math.min(r.F,L.CF)/scale*100)+"%";$("mc2").style.width=(Math.max(0,L.CF-r.F)/scale*100)+"%";
- $("m-text").textContent=`In TY${r.lastY} the TIF holds ${mil(L.inc)} of taxable value out of the taxing bodies' base.`+(r.lastY!==2049?` The report projects ${mil(p.target)} for TY2049; growth continues at the same rate to ${mil(L.E)} in TY${r.lastY}.`:"")+` Under the assumptions above, ${mil(Math.max(0,L.CF-r.F))} of it would exist without the TIF.`;
+ $("m-with").textContent=mil(L.E);$("m-wo").textContent=mil(L.E);
+ $("mb1").style.width=(r.F/L.E*100)+"%";
+ $("m-text").textContent=`In TY${r.lastY} the TIF holds ${mil(L.inc)} of taxable value out of the taxing bodies' base. Without the TIF, that value would count like any other property.`+(r.lastY!==2049?` The report projects ${mil(p.target)} for TY2049; growth continues at the same rate to ${mil(L.E)} in TY${r.lastY}.`:"");
  // controls
- $("bfo").textContent=$("bf").value+"%";$("tgo").textContent="$"+$("tg").value+"M";
+ $("tgo").textContent="$"+$("tg").value+"M";
  for(const id of ["ap","go","gl","cpi"])$(id+"o").textContent=pctOut(id);
  $("ado").textContent=st.adopt;
- for(const b of $("presets").children)b.setAttribute("aria-pressed",String(b.dataset.v===$("bf").value));
  for(const b of $("adopt").children)b.setAttribute("aria-pressed",String(Number(b.dataset.v)===st.adopt));
  // sensitivity
  $("sens-fg").textContent=`Revenue ${d.pair} lose`;
  let s="";
- for(const c of [0.025,0.04])for(const bf of [0,.5,1]){
-  const q=model({...p,cpi:c,butfor:bf}),cur=Math.abs(c-p.cpi)<1e-9&&Math.abs(bf-p.butfor)<1e-9;
-  s+=`<tr${cur?' class="me"':''}><td>${pct(c)}</td><td>${bf*100}%</td><td>${usd(q.total)}</td><td><b>${usd(q.both)}</b></td><td>${Math.abs(q.lost)<5e4?"none":mil(q.lost)}</td></tr>`;
+ for(const c of [0.025,0.04]){
+  const q=model({...p,cpi:c}),cur=Math.abs(c-p.cpi)<1e-9;
+  s+=`<tr${cur?' class="me"':''}><td>${pct(c)}</td><td>${usd(q.total)}</td><td><b>${usd(q.both)}</b></td><td>${Math.abs(q.lost)<5e4?"none":mil(q.lost)}</td></tr>`;
  }
  $("sb").innerHTML=s;
  draw();
@@ -626,13 +613,12 @@ $("typical").addEventListener("click",()=>setDist(params().dist));
 $("calc").addEventListener("submit",e=>e.preventDefault());
 $("mv").addEventListener("input",render);
 $("mv").addEventListener("blur",()=>{const v=Number(String($("mv").value).replace(/[^0-9.]/g,""));if(v)$("mv").value=Math.round(v).toLocaleString("en-US")});
-for(const id of ["exh","exs","bf","tg","ap","go","gl","cpi"])$(id).addEventListener("input",render);
-for(const b of $("presets").children)b.addEventListener("click",()=>{$("bf").value=b.dataset.v;render()});
+for(const id of ["exh","exs","tg","ap","go","gl","cpi"])$(id).addEventListener("input",render);
 for(const b of $("adopt").children)b.addEventListener("click",()=>{st.adopt=Number(b.dataset.v);render()});
 $("reset").addEventListener("click",()=>{for(const k in DEF)$(k).value=DEF[k];st.adopt=2027;render()});
 $("copy").addEventListener("click",async()=>{
  const {p,r}=last,d=DIST[p.dist];
- const txt=`Proposed Northbrook Downtown TIF (draft): a ${usd(p.mv)} home in ${d.label} would pay about ${usd(r.both)} more in property taxes over TY${r.first}-TY${r.lastY}: ${usd(r.total)} in higher rates under current law, plus ${usd(r.rec)} when the schools and other capped bodies make up the ${mil(r.fgT)} the TIF keeps from them. Assumes that ${Math.round(p.butfor*100)}% of downtown development would happen without the TIF.`;
+ const txt=`Proposed Northbrook Downtown TIF (draft): a ${usd(p.mv)} home in ${d.label} would pay about ${usd(r.both)} more in property taxes over TY${r.first}-TY${r.lastY}: ${usd(r.total)} in higher rates under current law, plus ${usd(r.rec)} when the schools and other capped bodies make up the ${mil(r.fgT)} the TIF keeps from them. Compares the same downtown growth with the TIF and without it.`;
  try{await navigator.clipboard.writeText(txt);$("toast").textContent="Copied."}catch(e){$("toast").textContent="Copy was blocked. Select the headline and copy it instead."}
  setTimeout(()=>$("toast").textContent="",3000);
 });
